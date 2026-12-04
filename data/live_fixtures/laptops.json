@@ -1,0 +1,11 @@
+{
+ "_note": "HAND-MADE SAMPLE in SerpApi google_shopping response format, for offline tests/demo only. Prices are NOT real live data.",
+ "search_parameters": {"engine": "google_shopping", "q": "Lenovo IdeaPad Slim 3 15 i5 laptop", "gl": "eg"},
+ "shopping_results": [
+  {"position": 1, "title": "Lenovo IdeaPad Slim 3 15IAH8 Intel Core i5-13420H 16GB RAM 512GB SSD 15.6 FHD", "source": "Amazon.eg", "price": "EGP 26,750.00", "extracted_price": 26750.0, "product_link": "https://www.amazon.eg/example-ideapad-i5", "rating": 4.4, "reviews": 68},
+  {"position": 2, "title": "Lenovo IdeaPad Slim 3 15 (i5-13420H, 16GB, 512GB SSD)", "source": "2B Egypt", "price": "EGP 26,999.00", "extracted_price": 26999.0, "product_link": "https://2b.com.eg/example-ideapad-i5"},
+  {"position": 3, "title": "Asus Vivobook 15 Intel Core i5-1235U 16GB 512GB SSD", "source": "noon.com", "price": "EGP 25,890.00", "extracted_price": 25890.0, "product_link": "https://www.noon.com/egypt-en/example-vivobook15"},
+  {"position": 4, "title": "Dell Inspiron 15 3520 Core i5-1235U 8GB 512GB SSD", "source": "Jumia Egypt", "price": "EGP 24,600.00", "extracted_price": 24600.0, "product_link": "https://www.jumia.com.eg/example-dell-3520"},
+  {"position": 5, "title": "Laptop Sleeve Bag 15.6 inch for Lenovo IdeaPad", "source": "Jumia Egypt", "price": "EGP 350.00", "extracted_price": 350.0, "product_link": "https://www.jumia.com.eg/example-bag"}
+ ]
+}

@@ -1,0 +1,3520 @@
+[
+ {
+  "id": "PH-001",
+  "name": "Samsung Galaxy A06",
+  "brand": "Samsung",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G85",
+   "benchmark_tier": 1,
+   "ram_gb": 4,
+   "storage_gb": 64,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 60,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery"
+  ],
+  "description": "Samsung Galaxy A06 is a 4G smartphone with Helio G85, 4GB RAM and 64GB storage. It has a 5000mAh battery, a 50MP main camera and a 60Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 4750,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-001",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 4700,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-001",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 4550,
+    "in_stock": true,
+    "url": "https://noon.example/ph-001",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتكمل معايا يوم ونص مستريح.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Storage fills up quickly.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-002",
+  "name": "Samsung Galaxy A16",
+  "brand": "Samsung",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G99",
+   "benchmark_tier": 2,
+   "ram_gb": 6,
+   "storage_gb": 128,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 90,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery"
+  ],
+  "description": "Samsung Galaxy A16 is a 4G smartphone with Helio G99, 6GB RAM and 128GB storage. It has a 5000mAh battery, a 50MP main camera and a 90Hz display.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 7050,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-002",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 7350,
+    "in_stock": true,
+    "url": "https://noon.example/ph-002",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتكمل معايا يوم ونص مستريح.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-003",
+  "name": "Samsung Galaxy A26 5G",
+  "brand": "Samsung",
+  "category": "phone",
+  "specs": {
+   "chipset": "Exynos 1380",
+   "benchmark_tier": 3,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery"
+  ],
+  "description": "Samsung Galaxy A26 5G is a 5G smartphone with Exynos 1380, 8GB RAM and 256GB storage. It has a 5000mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 11250,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-003",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 11600,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-003",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 11750,
+    "in_stock": true,
+    "url": "https://noon.example/ph-003",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.3,
+  "reviews": [
+   {
+    "text": "Very smooth 120Hz screen.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتكمل معايا يوم ونص مستريح.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-004",
+  "name": "Samsung Galaxy A56 5G",
+  "brand": "Samsung",
+  "category": "phone",
+  "specs": {
+   "chipset": "Exynos 1580",
+   "benchmark_tier": 4,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery",
+   "gaming"
+  ],
+  "description": "Samsung Galaxy A56 5G is a 5G smartphone with Exynos 1580, 8GB RAM and 256GB storage. It has a 5000mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 18900,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-004",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 19300,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-004",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 19500,
+    "in_stock": true,
+    "url": "https://noon.example/ph-004",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.5,
+  "reviews": [
+   {
+    "text": "Runs heavy games with no lag.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-005",
+  "name": "Samsung Galaxy S24 FE",
+  "brand": "Samsung",
+  "category": "phone",
+  "specs": {
+   "chipset": "Exynos 2400e",
+   "benchmark_tier": 5,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 4700,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "good_camera",
+   "gaming"
+  ],
+  "description": "Samsung Galaxy S24 FE is a 5G smartphone with Exynos 2400e, 8GB RAM and 256GB storage. It has a 4700mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 29650,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-005",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 29650,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-005",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 27650,
+    "in_stock": true,
+    "url": "https://noon.example/ph-005",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.6,
+  "reviews": [
+   {
+    "text": "Very smooth 120Hz screen.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery is only average with heavy use.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-006",
+  "name": "Xiaomi Redmi 14C",
+  "brand": "Xiaomi",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G81 Ultra",
+   "benchmark_tier": 1,
+   "ram_gb": 4,
+   "storage_gb": 128,
+   "battery_mah": 5160,
+   "camera_mp": 50,
+   "refresh_hz": 90,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery"
+  ],
+  "description": "Xiaomi Redmi 14C is a 4G smartphone with Helio G81 Ultra, 4GB RAM and 128GB storage. It has a 5160mAh battery, a 50MP main camera and a 90Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 5050,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-006",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 5150,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-006",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 5250,
+    "in_stock": false,
+    "url": "https://noon.example/ph-006",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.1,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتكمل معايا يوم ونص مستريح.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-007",
+  "name": "Xiaomi Redmi Note 14",
+  "brand": "Xiaomi",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G99 Ultra",
+   "benchmark_tier": 2,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5500,
+   "camera_mp": 108,
+   "refresh_hz": 120,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery",
+   "good_camera"
+  ],
+  "description": "Xiaomi Redmi Note 14 is a 4G smartphone with Helio G99 Ultra, 8GB RAM and 256GB storage. It has a 5500mAh battery, a 108MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 11100,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-007",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 10500,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-007",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 10800,
+    "in_stock": true,
+    "url": "https://noon.example/ph-007",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-008",
+  "name": "Xiaomi Redmi Note 14 Pro 5G",
+  "brand": "Xiaomi",
+  "category": "phone",
+  "specs": {
+   "chipset": "Dimensity 7300 Ultra",
+   "benchmark_tier": 3,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5110,
+   "camera_mp": 200,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery",
+   "good_camera"
+  ],
+  "description": "Xiaomi Redmi Note 14 Pro 5G is a 5G smartphone with Dimensity 7300 Ultra, 8GB RAM and 256GB storage. It has a 5110mAh battery, a 200MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 15500,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-008",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 15200,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-008",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 15800,
+    "in_stock": true,
+    "url": "https://noon.example/ph-008",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.5,
+  "reviews": [
+   {
+    "text": "Sharp photos in good daylight.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-009",
+  "name": "Xiaomi Poco X7 Pro",
+  "brand": "Xiaomi",
+  "category": "phone",
+  "specs": {
+   "chipset": "Dimensity 8400 Ultra",
+   "benchmark_tier": 5,
+   "ram_gb": 12,
+   "storage_gb": 256,
+   "battery_mah": 6000,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery",
+   "good_camera",
+   "gaming"
+  ],
+  "description": "Xiaomi Poco X7 Pro is a 5G smartphone with Dimensity 8400 Ultra, 12GB RAM and 256GB storage. It has a 6000mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 18700,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-009",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 18350,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-009",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 18350,
+    "in_stock": true,
+    "url": "https://noon.example/ph-009",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.6,
+  "reviews": [
+   {
+    "text": "Runs heavy games with no lag.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-010",
+  "name": "Xiaomi Xiaomi 14T",
+  "brand": "Xiaomi",
+  "category": "phone",
+  "specs": {
+   "chipset": "Dimensity 8300 Ultra",
+   "benchmark_tier": 4,
+   "ram_gb": 12,
+   "storage_gb": 256,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 144,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery",
+   "gaming"
+  ],
+  "description": "Xiaomi Xiaomi 14T is a 5G smartphone with Dimensity 8300 Ultra, 12GB RAM and 256GB storage. It has a 5000mAh battery, a 50MP main camera and a 144Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 27550,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-010",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 27550,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-010",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 26750,
+    "in_stock": true,
+    "url": "https://noon.example/ph-010",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.5,
+  "reviews": [
+   {
+    "text": "Runs heavy games with no lag.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتكمل معايا يوم ونص مستريح.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-011",
+  "name": "Oppo A58",
+  "brand": "Oppo",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G85",
+   "benchmark_tier": 1,
+   "ram_gb": 6,
+   "storage_gb": 128,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 90,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery"
+  ],
+  "description": "Oppo A58 is a 4G smartphone with Helio G85, 6GB RAM and 128GB storage. It has a 5000mAh battery, a 50MP main camera and a 90Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 7950,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-011",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 8050,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-011",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 7900,
+    "in_stock": false,
+    "url": "https://noon.example/ph-011",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-012",
+  "name": "Oppo Reno 12F 5G",
+  "brand": "Oppo",
+  "category": "phone",
+  "specs": {
+   "chipset": "Dimensity 6300",
+   "benchmark_tier": 2,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery"
+  ],
+  "description": "Oppo Reno 12F 5G is a 5G smartphone with Dimensity 6300, 8GB RAM and 256GB storage. It has a 5000mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 14800,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-012",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 14950,
+    "in_stock": false,
+    "url": "https://jumia.example/ph-012",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 15400,
+    "in_stock": true,
+    "url": "https://noon.example/ph-012",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Very smooth 120Hz screen.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-013",
+  "name": "Realme C61",
+  "brand": "Realme",
+  "category": "phone",
+  "specs": {
+   "chipset": "Unisoc T612",
+   "benchmark_tier": 1,
+   "ram_gb": 6,
+   "storage_gb": 128,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 90,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery"
+  ],
+  "description": "Realme C61 is a 4G smartphone with Unisoc T612, 6GB RAM and 128GB storage. It has a 5000mAh battery, a 50MP main camera and a 90Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 5950,
+    "in_stock": false,
+    "url": "https://amazon-eg.example/ph-013",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 6100,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-013",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 5950,
+    "in_stock": true,
+    "url": "https://noon.example/ph-013",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-014",
+  "name": "Realme 13 Pro 5G",
+  "brand": "Realme",
+  "category": "phone",
+  "specs": {
+   "chipset": "Snapdragon 7s Gen 2",
+   "benchmark_tier": 3,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5200,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "long_battery"
+  ],
+  "description": "Realme 13 Pro 5G is a 5G smartphone with Snapdragon 7s Gen 2, 8GB RAM and 256GB storage. It has a 5200mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 17050,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-014",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 16750,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-014",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 17600,
+    "in_stock": true,
+    "url": "https://noon.example/ph-014",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتكمل معايا يوم ونص مستريح.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-015",
+  "name": "Infinix Hot 50",
+  "brand": "Infinix",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G81 Ultra",
+   "benchmark_tier": 1,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5000,
+   "camera_mp": 50,
+   "refresh_hz": 120,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery"
+  ],
+  "description": "Infinix Hot 50 is a 4G smartphone with Helio G81 Ultra, 8GB RAM and 256GB storage. It has a 5000mAh battery, a 50MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 7200,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-015",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 7100,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-015",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 7050,
+    "in_stock": true,
+    "url": "https://noon.example/ph-015",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.1,
+  "reviews": [
+   {
+    "text": "Battery easily lasts a full day and a half.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "الشاشة سلسة جداً بتردد 120 هرتز.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-016",
+  "name": "Infinix Note 40 Pro",
+  "brand": "Infinix",
+  "category": "phone",
+  "specs": {
+   "chipset": "Helio G99",
+   "benchmark_tier": 2,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 5000,
+   "camera_mp": 108,
+   "refresh_hz": 120,
+   "network": "4G"
+  },
+  "tags": [
+   "long_battery",
+   "good_camera"
+  ],
+  "description": "Infinix Note 40 Pro is a 4G smartphone with Helio G99, 8GB RAM and 256GB storage. It has a 5000mAh battery, a 108MP main camera and a 120Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 10300,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-016",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 9900,
+    "in_stock": true,
+    "url": "https://noon.example/ph-016",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Battery easily lasts a full day and a half.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Gets slow when many apps are open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-017",
+  "name": "Honor X8b",
+  "brand": "Honor",
+  "category": "phone",
+  "specs": {
+   "chipset": "Snapdragon 680",
+   "benchmark_tier": 1,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "battery_mah": 4500,
+   "camera_mp": 108,
+   "refresh_hz": 90,
+   "network": "4G"
+  },
+  "tags": [
+   "good_camera"
+  ],
+  "description": "Honor X8b is a 4G smartphone with Snapdragon 680, 8GB RAM and 256GB storage. It has a 4500mAh battery, a 108MP main camera and a 90Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 9100,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-017",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 9500,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-017",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 9500,
+    "in_stock": true,
+    "url": "https://noon.example/ph-017",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.1,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery is only average with heavy use.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "PH-018",
+  "name": "Apple iPhone 15",
+  "brand": "Apple",
+  "category": "phone",
+  "specs": {
+   "chipset": "A16 Bionic",
+   "benchmark_tier": 5,
+   "ram_gb": 6,
+   "storage_gb": 128,
+   "battery_mah": 3349,
+   "camera_mp": 48,
+   "refresh_hz": 60,
+   "network": "5G"
+  },
+  "tags": [
+   "5g",
+   "good_camera",
+   "gaming",
+   "ios"
+  ],
+  "description": "Apple iPhone 15 is a 5G smartphone with A16 Bionic, 6GB RAM and 128GB storage. It has a 3349mAh battery, a 48MP main camera and a 60Hz display.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 37750,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/ph-018",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 38500,
+    "in_stock": true,
+    "url": "https://jumia.example/ph-018",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 38500,
+    "in_stock": true,
+    "url": "https://noon.example/ph-018",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.7,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "بيشغل الألعاب التقيلة من غير تقطيع.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery is only average with heavy use.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-001",
+  "name": "Lenovo IdeaPad Slim 3 15 (i3)",
+  "brand": "Lenovo",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i3-1315U",
+   "benchmark_tier": 2,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "gpu": "Intel UHD",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 47,
+   "weight_kg": 1.62
+  },
+  "tags": [],
+  "description": "Lenovo IdeaPad Slim 3 15 (i3) laptop with Core i3-1315U, 8GB RAM, 256GB SSD and Intel UHD graphics. 15.6\" FHD display, 1.62kg, 47Wh battery.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 19900,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-001",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 20300,
+    "in_stock": true,
+    "url": "https://noon.example/lp-001",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "8GB RAM feels tight with many tabs open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-002",
+  "name": "Lenovo IdeaPad Slim 3 15 (i5)",
+  "brand": "Lenovo",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-13420H",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "Intel UHD",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 50,
+   "weight_kg": 1.62
+  },
+  "tags": [
+   "multitasking"
+  ],
+  "description": "Lenovo IdeaPad Slim 3 15 (i5) laptop with Core i5-13420H, 16GB RAM, 512GB SSD and Intel UHD graphics. 15.6\" FHD display, 1.62kg, 50Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 27200,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-002",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 26950,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-002",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 28600,
+    "in_stock": true,
+    "url": "https://noon.example/lp-002",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.3,
+  "reviews": [
+   {
+    "text": "Fast for multitasking and work.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-003",
+  "name": "Lenovo LOQ 15 RTX 3050",
+  "brand": "Lenovo",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-12450HX",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "RTX 3050 6GB",
+   "gpu_tier": 2,
+   "screen": "15.6\" FHD 144Hz",
+   "oled": false,
+   "battery_wh": 60,
+   "weight_kg": 2.4
+  },
+  "tags": [
+   "gaming",
+   "long_battery",
+   "multitasking"
+  ],
+  "description": "Lenovo LOQ 15 RTX 3050 laptop with Core i5-12450HX, 16GB RAM, 512GB SSD and RTX 3050 6GB graphics. 15.6\" FHD 144Hz display, 2.4kg, 60Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 37600,
+    "in_stock": false,
+    "url": "https://amazon-eg.example/lp-003",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 35750,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-003",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 36850,
+    "in_stock": true,
+    "url": "https://noon.example/lp-003",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "بيشغل الألعاب الحديثة بإعدادات حلوة.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Heavy and the battery drains fast when gaming.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-004",
+  "name": "Lenovo ThinkPad E14 Gen 5",
+  "brand": "Lenovo",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-1335U",
+   "benchmark_tier": 3,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "Intel Iris Xe",
+   "gpu_tier": 0,
+   "screen": "14\" FHD",
+   "oled": false,
+   "battery_wh": 57,
+   "weight_kg": 1.41
+  },
+  "tags": [
+   "light",
+   "multitasking"
+  ],
+  "description": "Lenovo ThinkPad E14 Gen 5 laptop with Core i5-1335U, 16GB RAM, 512GB SSD and Intel Iris Xe graphics. 14\" FHD display, 1.41kg, 57Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 33000,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-004",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 33650,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-004",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 34000,
+    "in_stock": true,
+    "url": "https://noon.example/lp-004",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Light enough to carry all day.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-005",
+  "name": "HP 15-fd (i3)",
+  "brand": "HP",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i3-1315U",
+   "benchmark_tier": 2,
+   "ram_gb": 8,
+   "storage_gb": 512,
+   "gpu": "Intel UHD",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 41,
+   "weight_kg": 1.59
+  },
+  "tags": [],
+  "description": "HP 15-fd (i3) laptop with Core i3-1315U, 8GB RAM, 512GB SSD and Intel UHD graphics. 15.6\" FHD display, 1.59kg, 41Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 20700,
+    "in_stock": false,
+    "url": "https://amazon-eg.example/lp-005",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 19900,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-005",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 21100,
+    "in_stock": true,
+    "url": "https://noon.example/lp-005",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "8GB RAM feels tight with many tabs open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-006",
+  "name": "HP 15-fd (i5)",
+  "brand": "HP",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-1335U",
+   "benchmark_tier": 3,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "Intel Iris Xe",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 41,
+   "weight_kg": 1.59
+  },
+  "tags": [
+   "multitasking"
+  ],
+  "description": "HP 15-fd (i5) laptop with Core i5-1335U, 16GB RAM, 512GB SSD and Intel Iris Xe graphics. 15.6\" FHD display, 1.59kg, 41Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 28200,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-006",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 27650,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-006",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 29350,
+    "in_stock": true,
+    "url": "https://noon.example/lp-006",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery lasts only a few hours.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-007",
+  "name": "HP Victus 15 RTX 2050",
+  "brand": "HP",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Ryzen 5 7535HS",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "RTX 2050 4GB",
+   "gpu_tier": 2,
+   "screen": "15.6\" FHD 144Hz",
+   "oled": false,
+   "battery_wh": 70,
+   "weight_kg": 2.29
+  },
+  "tags": [
+   "gaming",
+   "long_battery",
+   "multitasking"
+  ],
+  "description": "HP Victus 15 RTX 2050 laptop with Ryzen 5 7535HS, 16GB RAM, 512GB SSD and RTX 2050 4GB graphics. 15.6\" FHD 144Hz display, 2.29kg, 70Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 34650,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-007",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 36050,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-007",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 33950,
+    "in_stock": true,
+    "url": "https://noon.example/lp-007",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سريع جداً في الشغل وفتح برامج كتير.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Heavy and the battery drains fast when gaming.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-008",
+  "name": "HP Pavilion 14",
+  "brand": "HP",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Ryzen 7 7730U",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "AMD Radeon",
+   "gpu_tier": 0,
+   "screen": "14\" 2.2K",
+   "oled": false,
+   "battery_wh": 43,
+   "weight_kg": 1.41
+  },
+  "tags": [
+   "light",
+   "multitasking"
+  ],
+  "description": "HP Pavilion 14 laptop with Ryzen 7 7730U, 16GB RAM, 512GB SSD and AMD Radeon graphics. 14\" 2.2K display, 1.41kg, 43Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 33300,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-008",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 33000,
+    "in_stock": true,
+    "url": "https://noon.example/lp-008",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.3,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سريع جداً في الشغل وفتح برامج كتير.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery lasts only a few hours.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-009",
+  "name": "Dell Inspiron 15 3520",
+  "brand": "Dell",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-1235U",
+   "benchmark_tier": 3,
+   "ram_gb": 8,
+   "storage_gb": 512,
+   "gpu": "Intel Iris Xe",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD 120Hz",
+   "oled": false,
+   "battery_wh": 41,
+   "weight_kg": 1.65
+  },
+  "tags": [],
+  "description": "Dell Inspiron 15 3520 laptop with Core i5-1235U, 8GB RAM, 512GB SSD and Intel Iris Xe graphics. 15.6\" FHD 120Hz display, 1.65kg, 41Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 25000,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-009",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 25250,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-009",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 25000,
+    "in_stock": true,
+    "url": "https://noon.example/lp-009",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery lasts only a few hours.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-010",
+  "name": "Dell Inspiron 15 3530",
+  "brand": "Dell",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i7-1355U",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "Intel Iris Xe",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD 120Hz",
+   "oled": false,
+   "battery_wh": 54,
+   "weight_kg": 1.65
+  },
+  "tags": [
+   "multitasking"
+  ],
+  "description": "Dell Inspiron 15 3530 laptop with Core i7-1355U, 16GB RAM, 512GB SSD and Intel Iris Xe graphics. 15.6\" FHD 120Hz display, 1.65kg, 54Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 37350,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-010",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 38100,
+    "in_stock": true,
+    "url": "https://noon.example/lp-010",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Fast for multitasking and work.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-011",
+  "name": "Dell G15 5530 RTX 4050",
+  "brand": "Dell",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i7-13650HX",
+   "benchmark_tier": 5,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "RTX 4050 6GB",
+   "gpu_tier": 3,
+   "screen": "15.6\" FHD 165Hz",
+   "oled": false,
+   "battery_wh": 86,
+   "weight_kg": 2.66
+  },
+  "tags": [
+   "gaming",
+   "long_battery",
+   "multitasking"
+  ],
+  "description": "Dell G15 5530 RTX 4050 laptop with Core i7-13650HX, 16GB RAM, 512GB SSD and RTX 4050 6GB graphics. 15.6\" FHD 165Hz display, 2.66kg, 86Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 63850,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-011",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 63250,
+    "in_stock": false,
+    "url": "https://jumia.example/lp-011",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.5,
+  "reviews": [
+   {
+    "text": "Fast for multitasking and work.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Heavy and the battery drains fast when gaming.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-012",
+  "name": "Asus Vivobook Go 15",
+  "brand": "Asus",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Ryzen 3 7320U",
+   "benchmark_tier": 1,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "gpu": "AMD Radeon",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 42,
+   "weight_kg": 1.63
+  },
+  "tags": [],
+  "description": "Asus Vivobook Go 15 laptop with Ryzen 3 7320U, 8GB RAM, 256GB SSD and AMD Radeon graphics. 15.6\" FHD display, 1.63kg, 42Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 18250,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-012",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 17550,
+    "in_stock": false,
+    "url": "https://jumia.example/lp-012",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 18600,
+    "in_stock": true,
+    "url": "https://noon.example/lp-012",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 3.9,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "8GB RAM feels tight with many tabs open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-013",
+  "name": "Asus Vivobook 15 (i5)",
+  "brand": "Asus",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-1235U",
+   "benchmark_tier": 3,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "Intel Iris Xe",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 42,
+   "weight_kg": 1.7
+  },
+  "tags": [
+   "multitasking"
+  ],
+  "description": "Asus Vivobook 15 (i5) laptop with Core i5-1235U, 16GB RAM, 512GB SSD and Intel Iris Xe graphics. 15.6\" FHD display, 1.7kg, 42Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 27550,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-013",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 26500,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-013",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 26750,
+    "in_stock": true,
+    "url": "https://noon.example/lp-013",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Battery lasts only a few hours.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-014",
+  "name": "Asus TUF Gaming F15 RTX 3050",
+  "brand": "Asus",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-12500H",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "RTX 3050 4GB",
+   "gpu_tier": 2,
+   "screen": "15.6\" FHD 144Hz",
+   "oled": false,
+   "battery_wh": 48,
+   "weight_kg": 2.2
+  },
+  "tags": [
+   "gaming",
+   "multitasking"
+  ],
+  "description": "Asus TUF Gaming F15 RTX 3050 laptop with Core i5-12500H, 16GB RAM, 512GB SSD and RTX 3050 4GB graphics. 15.6\" FHD 144Hz display, 2.2kg, 48Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 42100,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-014",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 40500,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-014",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 40900,
+    "in_stock": true,
+    "url": "https://noon.example/lp-014",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "بيشغل الألعاب الحديثة بإعدادات حلوة.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Heavy and the battery drains fast when gaming.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-015",
+  "name": "Asus Zenbook 14 OLED",
+  "brand": "Asus",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core Ultra 5 125H",
+   "benchmark_tier": 5,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "Intel Arc",
+   "gpu_tier": 1,
+   "screen": "14\" 2.8K OLED",
+   "oled": true,
+   "battery_wh": 75,
+   "weight_kg": 1.28
+  },
+  "tags": [
+   "oled",
+   "light",
+   "long_battery",
+   "multitasking"
+  ],
+  "description": "Asus Zenbook 14 OLED laptop with Core Ultra 5 125H, 16GB RAM, 512GB SSD and Intel Arc graphics. 14\" 2.8K OLED display, 1.28kg, 75Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 46550,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-015",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 47050,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-015",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 46550,
+    "in_stock": false,
+    "url": "https://noon.example/lp-015",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.6,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-016",
+  "name": "Acer Aspire 3 (Ryzen 5)",
+  "brand": "Acer",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Ryzen 5 7520U",
+   "benchmark_tier": 3,
+   "ram_gb": 8,
+   "storage_gb": 512,
+   "gpu": "AMD Radeon",
+   "gpu_tier": 0,
+   "screen": "15.6\" FHD",
+   "oled": false,
+   "battery_wh": 50,
+   "weight_kg": 1.7
+  },
+  "tags": [],
+  "description": "Acer Aspire 3 (Ryzen 5) laptop with Ryzen 5 7520U, 8GB RAM, 512GB SSD and AMD Radeon graphics. 15.6\" FHD display, 1.7kg, 50Wh battery.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 21850,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-016",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 21200,
+    "in_stock": true,
+    "url": "https://noon.example/lp-016",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "8GB RAM feels tight with many tabs open.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-017",
+  "name": "Acer Nitro V 15 RTX 4050",
+  "brand": "Acer",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Core i5-13420H",
+   "benchmark_tier": 4,
+   "ram_gb": 16,
+   "storage_gb": 512,
+   "gpu": "RTX 4050 6GB",
+   "gpu_tier": 3,
+   "screen": "15.6\" FHD 144Hz",
+   "oled": false,
+   "battery_wh": 57,
+   "weight_kg": 2.1
+  },
+  "tags": [
+   "gaming",
+   "multitasking"
+  ],
+  "description": "Acer Nitro V 15 RTX 4050 laptop with Core i5-13420H, 16GB RAM, 512GB SSD and RTX 4050 6GB graphics. 15.6\" FHD 144Hz display, 2.1kg, 57Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 50500,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-017",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 50000,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-017",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 52000,
+    "in_stock": true,
+    "url": "https://noon.example/lp-017",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.5,
+  "reviews": [
+   {
+    "text": "Plays modern games at good settings.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Heavy and the battery drains fast when gaming.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "LP-018",
+  "name": "Apple MacBook Air M2",
+  "brand": "Apple",
+  "category": "laptop",
+  "specs": {
+   "cpu": "Apple M2",
+   "benchmark_tier": 5,
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "gpu": "Apple 8-core GPU",
+   "gpu_tier": 1,
+   "screen": "13.6\" Liquid Retina",
+   "oled": false,
+   "battery_wh": 52,
+   "weight_kg": 1.24
+  },
+  "tags": [
+   "light",
+   "ios"
+  ],
+  "description": "Apple MacBook Air M2 laptop with Apple M2, 8GB RAM, 256GB SSD and Apple 8-core GPU graphics. 13.6\" Liquid Retina display, 1.24kg, 52Wh battery.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 52900,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/lp-018",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 52400,
+    "in_stock": true,
+    "url": "https://jumia.example/lp-018",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 56150,
+    "in_stock": false,
+    "url": "https://noon.example/lp-018",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.8,
+  "reviews": [
+   {
+    "text": "Fast for multitasking and work.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "خفيف وسهل تشيله طول اليوم.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "8GB RAM feels tight with many tabs open.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-001",
+  "name": "Anker Soundcore Q20i",
+  "brand": "Anker Soundcore",
+  "category": "headphones",
+  "specs": {
+   "type": "over-ear",
+   "anc": true,
+   "battery_hours": 40,
+   "driver_mm": 40,
+   "bluetooth": 5.3,
+   "audio_tier": 3,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "long_battery",
+   "multipoint"
+  ],
+  "description": "Anker Soundcore Q20i wireless over-ear headphones, Bluetooth 5.3, 40 hours battery, 40mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 2400,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-001",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 2300,
+    "in_stock": true,
+    "url": "https://noon.example/hp-001",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.3,
+  "reviews": [
+   {
+    "text": "Battery lasts for days, rarely need to charge.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-002",
+  "name": "Anker Soundcore Life Q30",
+  "brand": "Anker Soundcore",
+  "category": "headphones",
+  "specs": {
+   "type": "over-ear",
+   "anc": true,
+   "battery_hours": 40,
+   "driver_mm": 40,
+   "bluetooth": 5.0,
+   "audio_tier": 4,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "long_battery",
+   "multipoint"
+  ],
+  "description": "Anker Soundcore Life Q30 wireless over-ear headphones, Bluetooth 5.0, 40 hours battery, 40mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 3550,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-002",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 3550,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-002",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 3550,
+    "in_stock": false,
+    "url": "https://noon.example/hp-002",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.5,
+  "reviews": [
+   {
+    "text": "Noise cancelling works well on the metro and commute.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "البطارية بتقعد أيام من غير شحن.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-003",
+  "name": "Anker Soundcore P30i",
+  "brand": "Anker Soundcore",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 45,
+   "driver_mm": 11,
+   "bluetooth": 5.3,
+   "audio_tier": 3,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "long_battery",
+   "multipoint",
+   "earbuds"
+  ],
+  "description": "Anker Soundcore P30i wireless earbuds headphones, Bluetooth 5.3, 45 hours battery, 11mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 1850,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-003",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 1900,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-003",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 1900,
+    "in_stock": true,
+    "url": "https://noon.example/hp-003",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.1,
+  "reviews": [
+   {
+    "text": "Noise cancelling works well on the metro and commute.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-004",
+  "name": "Anker Soundcore R50i",
+  "brand": "Anker Soundcore",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": false,
+   "battery_hours": 30,
+   "driver_mm": 10,
+   "bluetooth": 5.3,
+   "audio_tier": 2,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "earbuds"
+  ],
+  "description": "Anker Soundcore R50i wireless earbuds headphones, Bluetooth 5.3, 30 hours battery, 10mm drivers.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 900,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-004",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 950,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-004",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 900,
+    "in_stock": true,
+    "url": "https://noon.example/hp-004",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.0,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-005",
+  "name": "JBL Tune 520BT",
+  "brand": "JBL",
+  "category": "headphones",
+  "specs": {
+   "type": "on-ear",
+   "anc": false,
+   "battery_hours": 57,
+   "driver_mm": 32,
+   "bluetooth": 5.3,
+   "audio_tier": 2,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "long_battery"
+  ],
+  "description": "JBL Tune 520BT wireless on-ear headphones, Bluetooth 5.3, 57 hours battery, 32mm drivers.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 1850,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-005",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 1800,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-005",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 1850,
+    "in_stock": true,
+    "url": "https://noon.example/hp-005",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Battery lasts for days, rarely need to charge.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "No noise cancelling, outside noise gets in.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-006",
+  "name": "JBL Tune 770NC",
+  "brand": "JBL",
+  "category": "headphones",
+  "specs": {
+   "type": "over-ear",
+   "anc": true,
+   "battery_hours": 70,
+   "driver_mm": 40,
+   "bluetooth": 5.3,
+   "audio_tier": 3,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "long_battery",
+   "multipoint"
+  ],
+  "description": "JBL Tune 770NC wireless over-ear headphones, Bluetooth 5.3, 70 hours battery, 40mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 3600,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-006",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 3800,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-006",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 3850,
+    "in_stock": true,
+    "url": "https://noon.example/hp-006",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-007",
+  "name": "JBL Wave Beam",
+  "brand": "JBL",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": false,
+   "battery_hours": 32,
+   "driver_mm": 8,
+   "bluetooth": 5.2,
+   "audio_tier": 3,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "earbuds"
+  ],
+  "description": "JBL Wave Beam wireless earbuds headphones, Bluetooth 5.2, 32 hours battery, 8mm drivers.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 2100,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-007",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 2100,
+    "in_stock": true,
+    "url": "https://noon.example/hp-007",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.1,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-008",
+  "name": "JBL Live 670NC",
+  "brand": "JBL",
+  "category": "headphones",
+  "specs": {
+   "type": "on-ear",
+   "anc": true,
+   "battery_hours": 65,
+   "driver_mm": 40,
+   "bluetooth": 5.3,
+   "audio_tier": 4,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "long_battery",
+   "multipoint"
+  ],
+  "description": "JBL Live 670NC wireless on-ear headphones, Bluetooth 5.3, 65 hours battery, 40mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 5200,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-008",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 5250,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-008",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 5100,
+    "in_stock": true,
+    "url": "https://noon.example/hp-008",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.4,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-009",
+  "name": "Sony WH-CH520",
+  "brand": "Sony",
+  "category": "headphones",
+  "specs": {
+   "type": "on-ear",
+   "anc": false,
+   "battery_hours": 50,
+   "driver_mm": 30,
+   "bluetooth": 5.2,
+   "audio_tier": 3,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "long_battery",
+   "multipoint"
+  ],
+  "description": "Sony WH-CH520 wireless on-ear headphones, Bluetooth 5.2, 50 hours battery, 30mm drivers.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 2650,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-009",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 2550,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-009",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 2550,
+    "in_stock": true,
+    "url": "https://noon.example/hp-009",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.3,
+  "reviews": [
+   {
+    "text": "Battery lasts for days, rarely need to charge.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "No noise cancelling, outside noise gets in.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-010",
+  "name": "Sony WH-1000XM5",
+  "brand": "Sony",
+  "category": "headphones",
+  "specs": {
+   "type": "over-ear",
+   "anc": true,
+   "battery_hours": 30,
+   "driver_mm": 30,
+   "bluetooth": 5.2,
+   "audio_tier": 5,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "multipoint"
+  ],
+  "description": "Sony WH-1000XM5 wireless over-ear headphones, Bluetooth 5.2, 30 hours battery, 30mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 15350,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-010",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 15350,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-010",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 15800,
+    "in_stock": true,
+    "url": "https://noon.example/hp-010",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.8,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Nothing major, just wish it were a bit cheaper.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-011",
+  "name": "Sony WF-C510",
+  "brand": "Sony",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": false,
+   "battery_hours": 22,
+   "driver_mm": 6,
+   "bluetooth": 5.3,
+   "audio_tier": 3,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "earbuds"
+  ],
+  "description": "Sony WF-C510 wireless earbuds headphones, Bluetooth 5.3, 22 hours battery, 6mm drivers.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 2850,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-011",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 2850,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-011",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 2800,
+    "in_stock": true,
+    "url": "https://noon.example/hp-011",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.1,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "سعره حلو بالنسبة للمواصفات.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "No noise cancelling, outside noise gets in.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-012",
+  "name": "Samsung Galaxy Buds FE",
+  "brand": "Samsung",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 30,
+   "driver_mm": 12,
+   "bluetooth": 5.4,
+   "audio_tier": 3,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "earbuds"
+  ],
+  "description": "Samsung Galaxy Buds FE wireless earbuds headphones, Bluetooth 5.4, 30 hours battery, 12mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 3900,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-012",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 3950,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-012",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 3800,
+    "in_stock": true,
+    "url": "https://noon.example/hp-012",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Worth it compared to similar options.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-013",
+  "name": "Samsung Galaxy Buds3 Pro",
+  "brand": "Samsung",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 30,
+   "driver_mm": 11,
+   "bluetooth": 5.4,
+   "audio_tier": 5,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "multipoint",
+   "earbuds"
+  ],
+  "description": "Samsung Galaxy Buds3 Pro wireless earbuds headphones, Bluetooth 5.4, 30 hours battery, 11mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 11250,
+    "in_stock": false,
+    "url": "https://amazon-eg.example/hp-013",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 11400,
+    "in_stock": false,
+    "url": "https://jumia.example/hp-013",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 11500,
+    "in_stock": false,
+    "url": "https://noon.example/hp-013",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.6,
+  "reviews": [
+   {
+    "text": "Noise cancelling works well on the metro and commute.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-014",
+  "name": "Apple AirPods 4 (ANC)",
+  "brand": "Apple",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 30,
+   "driver_mm": 11,
+   "bluetooth": 5.3,
+   "audio_tier": 4,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "multipoint",
+   "earbuds",
+   "ios"
+  ],
+  "description": "Apple AirPods 4 (ANC) wireless earbuds headphones, Bluetooth 5.3, 30 hours battery, 11mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 10800,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-014",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 11450,
+    "in_stock": false,
+    "url": "https://noon.example/hp-014",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.6,
+  "reviews": [
+   {
+    "text": "Sound is rich and detailed.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-015",
+  "name": "Apple AirPods Pro 2",
+  "brand": "Apple",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 30,
+   "driver_mm": 11,
+   "bluetooth": 5.3,
+   "audio_tier": 5,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "multipoint",
+   "earbuds",
+   "ios"
+  ],
+  "description": "Apple AirPods Pro 2 wireless earbuds headphones, Bluetooth 5.3, 30 hours battery, 11mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 14050,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-015",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 15100,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-015",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 14800,
+    "in_stock": true,
+    "url": "https://noon.example/hp-015",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.8,
+  "reviews": [
+   {
+    "text": "Noise cancelling works well on the metro and commute.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "جودة الصوت عالية وتفاصيله واضحة.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-016",
+  "name": "Xiaomi Redmi Buds 6 Active",
+  "brand": "Xiaomi",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": false,
+   "battery_hours": 30,
+   "driver_mm": 6,
+   "bluetooth": 5.4,
+   "audio_tier": 2,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "earbuds"
+  ],
+  "description": "Xiaomi Redmi Buds 6 Active wireless earbuds headphones, Bluetooth 5.4, 30 hours battery, 6mm drivers.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 800,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-016",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 750,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-016",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 750,
+    "in_stock": true,
+    "url": "https://noon.example/hp-016",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 3.9,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 4,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "يستاهل مقارنة بالمنافسين.",
+    "lang": "ar",
+    "rating": 4,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-017",
+  "name": "Xiaomi Redmi Buds 6 Pro",
+  "brand": "Xiaomi",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 36,
+   "driver_mm": 12,
+   "bluetooth": 5.3,
+   "audio_tier": 3,
+   "multipoint": true
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "multipoint",
+   "earbuds"
+  ],
+  "description": "Xiaomi Redmi Buds 6 Pro wireless earbuds headphones, Bluetooth 5.3, 36 hours battery, 12mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Amazon.eg",
+    "price_egp": 2450,
+    "in_stock": true,
+    "url": "https://amazon-eg.example/hp-017",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Jumia",
+    "price_egp": 2350,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-017",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 2350,
+    "in_stock": true,
+    "url": "https://noon.example/hp-017",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Good value for the price in Egypt.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ },
+ {
+  "id": "HP-018",
+  "name": "Realme Buds T300",
+  "brand": "Realme",
+  "category": "headphones",
+  "specs": {
+   "type": "earbuds",
+   "anc": true,
+   "battery_hours": 40,
+   "driver_mm": 12,
+   "bluetooth": 5.3,
+   "audio_tier": 3,
+   "multipoint": false
+  },
+  "tags": [
+   "wireless",
+   "anc",
+   "long_battery",
+   "earbuds"
+  ],
+  "description": "Realme Buds T300 wireless earbuds headphones, Bluetooth 5.3, 40 hours battery, 12mm drivers, with active noise cancelling.",
+  "offers": [
+   {
+    "store": "Jumia",
+    "price_egp": 1450,
+    "in_stock": true,
+    "url": "https://jumia.example/hp-018",
+    "last_checked": "2026-12-01"
+   },
+   {
+    "store": "Noon",
+    "price_egp": 1450,
+    "in_stock": true,
+    "url": "https://noon.example/hp-018",
+    "last_checked": "2026-12-01"
+   }
+  ],
+  "rating": 4.2,
+  "reviews": [
+   {
+    "text": "Battery lasts for days, rarely need to charge.",
+    "lang": "en",
+    "rating": 5,
+    "store": "Amazon.eg"
+   },
+   {
+    "text": "عزل الضوضاء ممتاز في المواصلات.",
+    "lang": "ar",
+    "rating": 5,
+    "store": "Noon"
+   },
+   {
+    "text": "Fit can feel loose during workouts.",
+    "lang": "en",
+    "rating": 3,
+    "store": "Jumia"
+   }
+  ],
+  "last_updated": "2026-12-01"
+ }
+]

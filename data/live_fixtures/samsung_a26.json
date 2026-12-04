@@ -1,0 +1,12 @@
+{
+ "_note": "HAND-MADE SAMPLE in SerpApi google_shopping response format, for offline tests/demo only. Prices are NOT real live data.",
+ "search_parameters": {"engine": "google_shopping", "q": "Samsung Galaxy A26 5G", "gl": "eg"},
+ "shopping_results": [
+  {"position": 1, "title": "Samsung Galaxy A26 5G - 8GB RAM 256GB - Black", "source": "Jumia Egypt", "price": "EGP 11,199.00", "extracted_price": 11199.0, "product_link": "https://www.jumia.com.eg/example-a26", "rating": 4.4, "reviews": 120},
+  {"position": 2, "title": "Samsung Galaxy A26 5G Dual SIM 256GB 8GB", "source": "noon.com", "price": "EGP 11,349.00", "extracted_price": 11349.0, "product_link": "https://www.noon.com/egypt-en/example-a26"},
+  {"position": 3, "title": "Samsung Galaxy A26 5G 256GB", "source": "B.TECH", "price": "EGP 11,499.00", "extracted_price": 11499.0, "product_link": "https://btech.com/example-a26"},
+  {"position": 4, "title": "Silicone Case Cover for Samsung Galaxy A26 5G", "source": "Amazon.eg", "price": "EGP 149.00", "extracted_price": 149.0, "product_link": "https://www.amazon.eg/example-case"},
+  {"position": 5, "title": "Samsung Galaxy A26 5G 128GB", "source": "Some Global Shop", "price": "$199.00", "extracted_price": 199.0, "product_link": "https://example.com/usd"},
+  {"position": 6, "title": "Samsung Galaxy A56 5G 256GB", "source": "Amazon.eg", "price": "EGP 18,999.00", "extracted_price": 18999.0, "product_link": "https://www.amazon.eg/example-a56"}
+ ]
+}

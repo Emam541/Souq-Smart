@@ -1,0 +1,9 @@
+{
+ "_note": "HAND-MADE SAMPLE in SerpApi google_shopping response format, for offline tests/demo only. Prices are NOT real live data.",
+ "search_parameters": {"engine": "google_shopping", "q": "Anker Soundcore Q20i noise cancelling headphones", "gl": "eg"},
+ "shopping_results": [
+  {"position": 1, "title": "Anker Soundcore Q20i Hybrid Active Noise Cancelling Headphones - Black", "source": "Amazon.eg", "price": "EGP 2,199.00", "extracted_price": 2199.0, "product_link": "https://www.amazon.eg/example-q20i", "rating": 4.6, "reviews": 310},
+  {"position": 2, "title": "Anker Soundcore Q20i Wireless Over-Ear ANC Headphones", "source": "noon.com", "price": "EGP 2,250.00", "extracted_price": 2250.0, "product_link": "https://www.noon.com/egypt-en/example-q20i"},
+  {"position": 3, "title": "Xiaomi Redmi Buds 6 Pro ANC Wireless Earbuds", "source": "B.TECH", "price": "EGP 2,350.00", "extracted_price": 2350.0, "product_link": "https://btech.com/example-redmi-buds6-pro"}
+ ]
+}

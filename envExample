@@ -1,0 +1,37 @@
+# =============================================================================
+# SouqSmart — Main Environment File (envExample)
+# This file is loaded by default by SouqSmart (SOUQ_ENV_FILE=envExample).
+# To switch back to `.env`, set:  $env:SOUQ_ENV_FILE = ".env"
+# =============================================================================
+
+# --- LLM API (Groq OpenAI-compatible endpoint with qwen3.8-27b) --------------
+GROQ_API_KEY=your_groq_api_key_here
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+SOUQ_LLM_MODEL=qwen3.8-27b
+
+# (Optional alias: OPENAI_API_KEY is also accepted if GROQ_API_KEY is not set)
+# OPENAI_API_KEY=your_groq_api_key_here
+
+# --- Live Online Stores Search (SerpApi / DuckDuckGo / Fixture) --------------
+SERPAPI_KEY=your_serpapi_key_here
+# Provider mode: auto | serpapi | ddg | fixture
+#   auto = SerpApi if SERPAPI_KEY is set, otherwise free DuckDuckGo Egypt search
+SOUQ_LIVE_PROVIDER=auto
+# Live offers cache TTL in seconds (default: 15 minutes)
+SOUQ_LIVE_TTL=900
+SOUQ_LIVE_TIMEOUT=15
+
+# --- Embeddings & Vector Store -----------------------------------------------
+# Embedder mode: auto | e5 | hash
+SOUQ_EMBEDDER=auto
+SOUQ_E5_MODEL=intfloat/multilingual-e5-small
+# Set to 1 to allow downloading multilingual-e5-small from Hugging Face
+SOUQ_ALLOW_DOWNLOAD=0
+
+# --- Caching & API -----------------------------------------------------------
+# Catalog RAG cache TTL in seconds (default: 1 hour)
+SOUQ_CACHE_TTL=3600
+# Optional Redis URL (falls back to in-memory TTL cache when unset)
+# REDIS_URL=redis://localhost:6379/0
+# Optional FastAPI URL for Streamlit UI (runs agent in-process when unset)
+# SOUQ_API_URL=http://localhost:8000

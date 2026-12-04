@@ -1,0 +1,14 @@
+numpy
+pandas
+chromadb
+sentence-transformers
+fastapi
+uvicorn
+httpx
+streamlit
+pytest
+nbformat
+nbclient
+ipykernel
+redis
+ddgs
