@@ -198,9 +198,12 @@ class ShopperAgent:
             self.llm = llm
 
     # -------- cached retrieval -> score -> compare pipeline
-    def recommend(self, category, budget, brand, must_haves, query_text):
+    def recommend(self, category, budget, brand, must_haves, query_text, is_range: bool = False):
         filters = {"category": category, "brand": brand, "max_price": budget, "must_haves": list(must_haves or [])}
-        key = make_key(query_text, filters)
+        if budget is not None and is_range:
+            filters["min_price"] = round(budget * 0.65, -2)
+            filters["max_price"] = round(budget * 1.15, -2)
+        key = make_key(query_text, {**filters, "is_range": is_range})
         cached = self.cache.get(key)
         if cached is not None:
             return cached, True, key
@@ -214,22 +217,25 @@ class ShopperAgent:
             relaxed.append("no product has all must-haves (" + ", ".join(used["must_haves"]) + "), relaxed them"); used["must_haves"] = []
             hits = t.search_catalog(query_text, used, k=12)
         scored = []
+        eff_max = filters["max_price"]
         for h in hits:
-            vs = t.value_score(h["id"], budget)
+            vs = t.value_score(h["id"], eff_max)
             if vs["score"] is not None:
                 scored.append({**h, "value_score": vs["score"], "spec_score": vs["spec_score"], "budget_used_pct": vs["budget_used_pct"]})
         scored.sort(key=lambda r: -r["value_score"])
         unpriced = [h for h in hits if h["price_egp"] is None]
         top_ids = [r["id"] for r in scored[:4]]
-        comparison = t.compare_products(top_ids, budget) if top_ids else None
+        comparison = t.compare_products(top_ids, eff_max) if top_ids else None
         cheapest = None
-        if not scored and budget is not None:  # nothing within budget -> tell the truth about the cheapest alternative
+        if not scored and budget is not None:  # nothing within budget/range -> tell the truth about the closest/cheapest alternative
             pool = [self.catalog.summary(p) for p in self.catalog.filter(category=category, brand=None) if p["tags"] is not None
                     and all(m in p["tags"] for m in filters["must_haves"])]
             pool = [p for p in pool if p["price_egp"] is not None]
-            cheapest = min(pool, key=lambda p: p["price_egp"]) if pool else None
+            if pool:
+                cheapest = min(pool, key=lambda p: abs(p["price_egp"] - budget)) if is_range else min(pool, key=lambda p: p["price_egp"])
         payload = {"ranked": scored, "unpriced": unpriced, "comparison": comparison, "relaxed": relaxed,
-                   "cheapest_alternative": cheapest, "filters": {k: v for k, v in used.items()}}
+                   "cheapest_alternative": cheapest, "is_range": is_range,
+                   "filters": {k: v for k, v in used.items()}}
         self.cache.set(key, payload)
         return payload, False, key
 
@@ -256,11 +262,18 @@ class ShopperAgent:
                 names = ", ".join(u["name"] for u in payload["unpriced"][:3])
                 lines.append(f"Price unavailable for: {names}. I can't rank them." if not ar else f"السعر غير متاح لـ: {names}.")
             alt = payload["cheapest_alternative"]
-            if budget is not None and alt:
+            if budget is not None and payload.get("is_range"):
+                msg = (f"We don't have any {lab} in the {fmt_price(budget)} range in our catalog."
+                       if not ar else f"معندناش {lab} في رينج {fmt_price(budget)} في الكتالوج حالياً.")
+                if alt:
+                    msg += (f" The closest available option is **{alt['name']}** at {alt['price_text']} ({alt['store']})."
+                            if not ar else f" أقرب اختيار متاح عندنا هو **{alt['name']}** بسعر {alt['price_text']} ({alt['store']}).")
+                lines.append(msg)
+            elif budget is not None and alt:
                 lines.append(f"No {lab} found within {fmt_price(budget)}. The cheapest match is {alt['name']} at {alt['price_text']} ({alt['store']})."
                              if not ar else f"مفيش {lab} في حدود {fmt_price(budget)}. أرخص اختيار: {alt['name']} بسعر {alt['price_text']} ({alt['store']}).")
             elif not lines:
-                lines.append("I couldn't find a matching product." if not ar else "ملقتش منتج مناسب.")
+                lines.append("We don't have a matching product in our catalog." if not ar else "معندناش منتج مطابق في الكتالوج حالياً.")
             return "\n".join(lines)
         best = payload["ranked"][0]
         for note in payload["relaxed"]:
@@ -307,6 +320,44 @@ class ShopperAgent:
             tools_used.append("get_reviews")
             reply = f"Reviews for {rev['name']} (avg {rev['avg_rating']}/5):\n" + "\n".join(
                 f"- \"{r['text']}\" ({r['rating']}/5, {r['store']})" for r in rev["excerpts"])
+        elif ({"greeting", "about", "thanks", "goodbye", "ack"} & set(intents)
+              and not (parsed["categories"] or parsed["budget"] or parsed["brand"] or parsed["must_haves"]
+                       or any(i not in ("greeting", "about", "thanks", "goodbye", "ack") for i in intents)
+                       or self._find_product_mention(message))):
+            if "thanks" in intents:
+                reply = (
+                    "العفو! لو احتجت تقارن منتجات تانية أو تدور على عروض جديدة في مصر، قولي وأنا موجود."
+                    if ar else
+                    "You're welcome! Whenever you want to compare more products or check prices in Egypt, just let me know."
+                )
+            elif "goodbye" in intents:
+                reply = (
+                    "مع السلامة! تقدر ترجع في أي وقت وهتلاقي تفضيلاتك وقايمتك محفوظين هنا."
+                    if ar else
+                    "Goodbye! Come back anytime — your preferences and shopping list will be right here."
+                )
+            elif "about" in intents:
+                reply = (
+                    "اسمي SouqSmart، وأنا مساعدك الذكي للتسوق في مصر. مهمتي أساعدك تلاقي أفضل منتج يناسب احتياجاتك وميزانيتك — "
+                    "سواء موبايل أو لابتوب أو سماعات — وأقارنلك الأسعار والمواصفات وتقييمات المشترين من المتاجر المصرية."
+                    if ar else
+                    "My name is SouqSmart, and I'm your Egyptian shopping assistant! I'm here to help you find the best product "
+                    "for your needs and budget — whether it's a phone, laptop, or headphones — by comparing local prices, specs, value scores, and reviews."
+                )
+            elif "ack" in intents and "greeting" not in intents:
+                reply = (
+                    "تمام! قولي تحب تدور على إيه دلوقتي أو لو عايز تضيف منتج لقائمتك أو تقارن بين اختيارات."
+                    if ar else
+                    "Got it! Let me know what product you'd like to explore next, or if you want to compare options or check reviews."
+                )
+            else:
+                reply = (
+                    "أهلاً بك! أنا بخير، ودايماً جاهز أساعدك تلاقي أفضل منتج يناسب احتياجاتك وميزانيتك في مصر. "
+                    "قولي بتدور على إيه — زي موبايل أو لابتوب أو سماعات — وميزانيتك بالجنيه أو المواصفات اللي تهمك، وهقارنلك أحسن الاختيارات."
+                    if ar else
+                    "I'm doing great, thanks for asking! I'm here to help you find the best product for your needs and budget in Egypt. "
+                    "Tell me what you're looking for — like a phone, laptop, or headphones — along with your budget in EGP or any must-have features, and I'll compare top options for you."
+                )
         elif self.tool_llm is not None:
             # ---- native LLM tool-calling loop with BOTH RAG tools and Online Search tools
             reply_llm = self._run_llm_tool_loop(st, parsed, message, allowed, ar)
@@ -416,6 +467,24 @@ class ShopperAgent:
         except Exception:
             return None
 
+    _FILLER_WORDS = {
+        "i", "me", "my", "we", "you", "want", "need", "looking", "look", "for", "the", "a", "an", "best", "good",
+        "great", "top", "cheap", "cheapest", "find", "get", "buy", "show", "recommend", "give", "have", "do", "does",
+        "is", "are", "can", "please", "pls", "only", "just", "with", "without", "in", "on", "at", "to", "of", "from",
+        "under", "below", "max", "up", "budget", "within", "less", "than", "around", "about", "range", "approx",
+        "approximately", "roughly", "price", "prices", "cost", "egp", "le", "k", "or", "and", "something", "anything",
+        "product", "products", "item", "items",
+        "عايز", "محتاج", "انا", "بدور", "علي", "على", "في", "من", "الي", "اللي", "افضل", "احسن", "ارخص", "هات",
+        "ابحث", "دور", "اشتري", "سعر", "اسعار", "حدود", "اقل", "ميزانيتي", "ميزانيه", "بحد", "اقصي", "تحت", "لحد",
+        "حوالي", "رينج", "جنيه", "الف", "الاف", "لو", "سمحت", "ممكن", "يا", "عندك", "عندكم", "موجود", "ايه", "هل",
+    }
+
+    def _has_unknown_product_term(self, norm: str) -> bool:
+        """True when the user named a product/noun that isn't a budget cue, filler word, or supported category."""
+        cleaned = re.sub(r"\d+(?:[.,]\d+)?\s*(?:k|الف|الاف|ألف|آلاف|egp|le|l\.e\.|جنيه)?", " ", norm)
+        tokens = [t for t in re.findall(r"[a-z0-9\u0600-\u06ff]+", cleaned) if len(t) > 1 and t not in self._FILLER_WORDS]
+        return bool(tokens)
+
     # -------- deterministic RAG + online pipeline (fallback & fast offline mode)
     def _deterministic_turn(self, st, parsed, message, allowed, ar):
         cards, compare_md, hit, key, compared = [], None, None, None, []
@@ -447,6 +516,14 @@ class ShopperAgent:
         if shown and points_at_picks and not (cat_new or budget_new or brand_new):
             reply, cards, compare_md, tools_used = self._followup_answer(st, parsed, message, allowed, ar)
             return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
+        if (not cat_new and not brand_new and not must_new and not points_at_picks
+                and self._has_unknown_product_term(parsed["norm"])):
+            reply = (
+                "معندناش المنتج ده في الكتالوج حالياً. أقدر أساعدك حالياً تلاقي وتقارن بين **الموبايلات واللابتوبات والسماعات** في مصر."
+                if ar else
+                "We don't have that product in our catalog right now. I can currently help you find and compare **phones, laptops, and headphones** in Egypt."
+            )
+            return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
         if not (cat_new or budget_new or brand_new or must_new):
             reply, web_res, tools_used = self._unknown_question(st, message, allowed, ar)
             return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
@@ -472,7 +549,10 @@ class ShopperAgent:
                          if not ar else "قولي بتدور على إيه (موبايل، لابتوب أو سماعات) وميزانيتك بالجنيه.")
         else:
             qtext = f"{st['category']} " + " ".join(st["must_haves"])
-            payload, hit, key = self.recommend(st["category"], st["budget"], st["brand"], st["must_haves"], qtext)
+            payload, hit, key = self.recommend(
+                st["category"], st["budget"], st["brand"], st["must_haves"], qtext,
+                is_range=parsed.get("is_range_budget", False),
+            )
             tools_used = ["search_catalog", "value_score", "compare_products", "get_reviews"]
             self._collect(payload, allowed)
             reply = self._compose(st["category"], payload, st["budget"], ar)
@@ -481,7 +561,7 @@ class ShopperAgent:
             compared = [c["id"] for c in cards[:3]]
             st["last_picks"] = [c["id"] for c in cards]
             st["shown"] = list(st["last_picks"])  # the result list follow-up questions refer to
-            if self.tools.live.enabled or "live" in intents:
+            if payload["ranked"] and (self.tools.live.enabled or "live" in intents):
                 live_line, live_res, web_res, tu = self._augment_with_live(payload, st, qtext, allowed, ar)
                 tools_used += tu
                 if live_line:
@@ -669,15 +749,20 @@ class ShopperAgent:
             tools_used.append("live_prices_for")
             _harvest_numbers(live_res, allowed)
             if live_res.get("status") == "ok" and live_res.get("results"):
-                lines.append("🌐 Live: " + "; ".join(f"{o['price_text']} ({o['store']})" for o in live_res["results"][:3]))
+                lines.append("Live: " + "; ".join(f"{o['price_text']} ({o['store']})" for o in live_res["results"][:3]))
         return "\n".join(lines), cards, live_res, tools_used
 
     def _unknown_question(self, st, message, allowed, ar):
-        """The message has no category/budget/brand/feature: answer it from the web if possible, otherwise say so
-        honestly. Never repeat the previous recommendation."""
+        """The message has no category/budget/brand/feature: answer it from the web if it looks like a real
+        product/shopping/factual query, otherwise respond conversationally without searching random chitchat."""
         web_res = {"status": "idle", "provider": "duckduckgo-web", "results": []}
         tools_used = []
-        if self.tools.web.enabled:
+        norm = parse_query(message)["norm"]
+        looks_conversational = bool(
+            re.search(r"\b(you|your|yourself|i am|i'm|my name)\b", norm)
+            or (len(norm.split()) <= 3 and not re.search(r"\d", norm))
+        )
+        if self.tools.web.enabled and not looks_conversational:
             web_res = self.tools.search_web_online(message, max_results=4)
             tools_used.append("search_web_online")
             if web_res.get("status") == "ok" and web_res.get("results"):
@@ -688,6 +773,15 @@ class ShopperAgent:
                 lines.append("_Web results are unverified; prices from them are only shown if they appear in the source text._"
                              if not ar else "_نتايج الويب غير مؤكدة._")
                 return "\n".join(lines), web_res, tools_used
+        if looks_conversational:
+            reply = (
+                "أنا SouqSmart، مساعدك الذكي للتسوق في مصر! أنا هنا علشان أساعدك تلاقي أفضل موبايل أو لابتوب أو سماعات يناسب ميزانيتك. "
+                "قولي بتدور على إيه وميزانيتك بالجنيه، وهقارنلك أحسن الاختيارات."
+                if ar else
+                "I'm SouqSmart, your Egyptian shopping assistant! I'm here to help you find the best phone, laptop, or headphones for your budget. "
+                "Tell me what you're looking for or your budget in EGP, and I'll find the top options for you."
+            )
+            return reply, web_res, tools_used
         ctx = f" (still remembering: {st['category']}" + (f", budget {fmt_price(st['budget'])}" if st.get("budget") else "") + ")" if st.get("category") else ""
         if st.get("budget"):
             allowed.add(float(st["budget"]))
@@ -721,7 +815,7 @@ class ShopperAgent:
         if live_res["status"] == "ok" and live_res["results"]:
             items = "; ".join(f"{o['title'][:45]} - {o['price_text']} ({o['store']})" for o in live_res["results"][:3])
             head = "Live online stores" if not ar else "أسعار المتاجر أونلاين الآن"
-            return f"🌐 {head} ({live_res['provider']}): {items}", live_res, web_res, tools_used
+            return f"{head} ({live_res['provider']}): {items}", live_res, web_res, tools_used
         # Fallback to keyless web search if store provider is disabled
         if live_res["status"] == "disabled" and self.tools.web.enabled:
             web_res = self.tools.search_web_online(q_web, max_results=3)
@@ -730,9 +824,7 @@ class ShopperAgent:
             if web_res["status"] == "ok" and web_res["results"]:
                 items = "; ".join(f"{r['title'][:50]} ({r['store']})" for r in web_res["results"][:3])
                 head = "Web search results" if not ar else "نتائج البحث أونلاين"
-                return f"🌐 {head}: {items}", live_res, web_res, tools_used
-        if live_res["status"] in ("disabled", "error"):
-            return f"_(Live online search: {live_res.get('message', live_res['status'])})_", live_res, web_res, tools_used
+                return f"{head}: {items}", live_res, web_res, tools_used
         return "", live_res, web_res, tools_used
 
     def _live_only(self, st, message, allowed, ar):
