@@ -52,14 +52,45 @@ INTENT_WORDS = {
     "add": _n(["add it", "add this", "add to my list", "add to list", "ضيفه", "ضيف", "اضيفه", "اضف"]),
     "clear": _n(["clear list", "clear my list", "reset", "start over", "new search", "امسح", "ابدا من جديد"]),
     "live": _n(["live", "online", "live price", "live prices", "search online", "online stores", "current price", "اونلاين", "أونلاين", "لايف", "سعر السوق", "الاسعار الحاليه"]),
+    "greeting": _n([
+        "hi", "hello", "hey", "hiya", "howdy", "greetings", "yo", "sup",
+        "good morning", "good afternoon", "good evening", "whats up", "what's up",
+        "how are you", "how are you doing", "how r u", "hows it going", "how's it going", "how do you do",
+        "how is your day", "hows your day", "nice to meet you", "pleased to meet you",
+        "salam", "ahlan", "marhaba", "ezayak",
+        "اهلا", "اهلين", "مرحبا", "سلام", "السلام عليكم", "ازيك", "ازيكم", "تشرفت",
+        "عامل ايه", "عامله ايه", "اخبارك", "اخبارك ايه", "صباح الخير", "مساء الخير", "هاي", "هلو",
+    ]),
+    "about": _n([
+        "who are you", "what are you", "what can you do", "what do you do", "how can you help",
+        "whats your name", "what's your name", "what is your name", "your name",
+        "who made you", "who created you", "tell me about yourself",
+        "are you a bot", "are you an ai", "are you ai", "are you human", "are you real",
+        "how do you work", "how does this work", "help", "help me",
+        "انت مين", "اسمك ايه", "انت اسمك ايه", "مين عملك", "انت روبوت", "انت ذكاء اصطناعي",
+        "بتعمل ايه", "تقدر تعمل ايه", "تساعدني في ايه", "بتشتغل ازاي", "ازاي استخدمك", "مساعده", "ساعدني",
+    ]),
+    "thanks": _n([
+        "thank you", "thanks", "thx", "ty", "appreciate it", "that helps", "very helpful", "great job",
+        "شكرا", "متشكر", "تسلم", "يعطيك العافيه", "عاش",
+    ]),
+    "goodbye": _n([
+        "bye", "goodbye", "see you", "see ya", "good night", "take care",
+        "مع السلامه", "باي", "تصبح على خير",
+    ]),
+    "ack": _n([
+        "ok", "okay", "sure", "cool", "nice", "great", "awesome", "alright", "got it", "i see",
+        "تمام", "ماشي", "طيب", "كويس", "حلو", "جميل", "اوك", "اوكي", "فهمت",
+    ]),
 }
 # words that point back at the products already shown ("is IT good?", "which ONE", "فيه", "ده")
 REFERENCE_WORDS = _n(["it", "this", "that", "these", "those", "them", "this one", "that one", "which one", "the first",
                       "the second", "the best one", "فيه", "ده", "دي", "دول", "الاول", "التاني", "انهي", "اني واحد"])
 COMPARE_WORDS = _n(["which", "difference", "compare", "vs", "versus", "better", "best one", "الفرق", "قارن", "انهي", "احسن", "افضل"])
 QUESTION_START = re.compile(r"^(is|are|does|do|has|have|can|will|how|what|why|هل|ايه|امتي|ازاي|كام)\b")
-BUDGET_CUES = _n(["under", "below", "max", "up to", "budget", "within", "less than", "around", "about", "حدود", "اقل من", "ميزانيتي",
-                  "ميزانيه", "بحد اقصي", "تحت", "لحد", "حوالي", "total", "اجمالي", "مجموع"])
+BUDGET_CUES = _n(["under", "below", "max", "up to", "budget", "within", "less than", "around", "about", "range", "in range", "حدود", "اقل من", "ميزانيتي",
+                  "ميزانيه", "بحد اقصي", "تحت", "لحد", "حوالي", "رينج", "total", "اجمالي", "مجموع"])
+RANGE_CUES = _n(["in range", "range", "around", "about", "approx", "approximately", "roughly", "في حدود", "رينج", "حوالي", "قرابه"])
 _NUM = r"(\d+(?:[.,]\d+)?)\s*(k|الف|الاف|ألف|آلاف)?"
 
 
@@ -127,6 +158,7 @@ def parse_query(text: str) -> dict:
         if _find(norm, words):
             out["intents"].append(intent)
     out["is_total_budget"] = _find(norm, _n(["total", "اجمالي", "مجموع", "all together", "في المجموع"]))
+    out["is_range_budget"] = bool(out["budget"]) and _find(norm, RANGE_CUES)
     out["refers_back"] = _find(norm, REFERENCE_WORDS)
     out["asks_compare"] = _find(norm, COMPARE_WORDS)
     out["is_question"] = bool(QUESTION_START.match(norm)) or norm.endswith("?")
