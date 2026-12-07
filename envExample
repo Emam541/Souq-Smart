@@ -4,18 +4,21 @@
 # To switch back to `.env`, set:  $env:SOUQ_ENV_FILE = ".env"
 # =============================================================================
 
-# --- LLM API (Groq OpenAI-compatible endpoint with qwen3.8-27b) --------------
+# --- LLM API (Groq OpenAI-compatible endpoint with qwen/qwen3.8-27b) --------------
 GROQ_API_KEY=your_groq_api_key_here
 OPENAI_BASE_URL=https://api.groq.com/openai/v1
-SOUQ_LLM_MODEL=qwen3.8-27b
+SOUQ_LLM_MODEL=qwen/qwen3.8-27b
 
 # (Optional alias: OPENAI_API_KEY is also accepted if GROQ_API_KEY is not set)
 # OPENAI_API_KEY=your_groq_api_key_here
 
 # --- Live Online Stores Search (SerpApi / DuckDuckGo / Fixture) --------------
 SERPAPI_KEY=your_serpapi_key_here
+# Serper.dev (Google results, 2,500 free searches): used instead of DuckDuckGo for web/store search
+SERPER_API_KEY=your_serper_key_here
 # Provider mode: auto | serpapi | ddg | fixture
-#   auto = SerpApi if SERPAPI_KEY is set, otherwise free DuckDuckGo Egypt search
+#   auto = SerpApi if SERPAPI_KEY is set, otherwise Serper (SERPER_API_KEY) or free DuckDuckGo search
+#   ddg  = web search only: Serper when SERPER_API_KEY is set, else DuckDuckGo
 SOUQ_LIVE_PROVIDER=auto
 # Live offers cache TTL in seconds (default: 15 minutes)
 SOUQ_LIVE_TTL=900

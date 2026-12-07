@@ -19,8 +19,8 @@ def _n(words):
 
 
 CATEGORY_WORDS = {
-    "phone": _n(["phone", "phones", "smartphone", "mobile", "موبايل", "موبايلات", "تليفون", "هاتف", "فون"]),
-    "laptop": _n(["laptop", "laptops", "notebook", "لابتوب", "لاب توب", "لاب", "كمبيوتر محمول"]),
+    "phone": _n(["phone", "phones", "smartphone", "mobile", "iphone", "موبايل", "موبايلات", "تليفون", "هاتف", "فون", "ايفون"]),
+    "laptop": _n(["laptop", "laptops", "notebook", "macbook", "لابتوب", "لاب توب", "لاب", "كمبيوتر محمول", "ماك بوك"]),
     "headphones": _n(["headphone", "headphones", "earbuds", "earphones", "headset", "airpods", "سماعه", "سماعات", "ايربودز"]),
 }
 BRAND_ALIASES = {  # normalised alias -> canonical brand in catalog
@@ -104,7 +104,7 @@ def _to_number(num: str, mult: str | None) -> float:
 def extract_budget(norm: str):
     """Return budget in EGP or None. Handles '15k', '15000', 'حدود 15 الف', '15,000 جنيه'."""
     # drop RAM/storage/battery numbers so '8gb' / '5000mah' are not read as prices
-    cleaned = re.sub(r"\d+(?:\.\d+)?\s*(gb|tb|mah|hz|mp|wh|inch|جيجا|جيجابايت|ميجا)", " ", norm)
+    cleaned = re.sub(r"\d+(?:\.\d+)?\s*(gb|tb|mah|hz|mp|wh|inch|inches|kg|kilo|liters?|litres?|hp|feet|ft|جيجا|جيجابايت|ميجا|كيلو|لتر|حصان|بوصه|بوصة|قدم)(?![a-z])", " ", norm)
     cands = []
     for m in re.finditer(_NUM, cleaned):
         mult = m.group(2)

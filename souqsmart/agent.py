@@ -14,7 +14,7 @@ from pathlib import Path
 from .cache import Metrics, make_cache, make_key
 from .catalog import DATA_DIR, Catalog, ProductNotFound, UNAVAILABLE, fmt_price
 from .embeddings import get_embedder
-from .nlu import parse_query
+from .nlu import normalize_text, parse_query
 from .tools import ToolBox
 from .vectorstore import VectorIndex
 
@@ -23,12 +23,23 @@ CAT_LABEL = {"phone": "phone", "laptop": "laptop", "headphones": "headphones"}
 CAT_LABEL_AR = {"phone": "موبايل", "laptop": "لابتوب", "headphones": "سماعات"}
 _AR = re.compile(r"[\u0600-\u06ff]")
 _PRICE_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)(\s*)(EGP|جنيه|L\.?E\.?)", re.I)
+_PRICE_FIRST_RE = re.compile(r"(?<![A-Za-z])(?:EGP|E£|L\.?E\.?|جنيه)\s*(\d[\d,]*(?:\.\d+)?)", re.I)  # "EGP 8,839.00" in web text
 
 
 # ---------------------------------------------------------------- guardrail
 def verify_prices(text: str, allowed: set) -> tuple[str, list]:
     """Rewrite any '<number> EGP' claim whose number is not in `allowed` (tool outputs / user budget) as 'unavailable'."""
     bad = []
+    quoted = []
+    for m in _PRICE_RE.finditer(text):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        if any(abs(v - a) < 0.5 for a in allowed):
+            quoted.append(v)
+    # "the 2B listing is cheaper by 690 EGP": a difference between two prices from the tools is fine too
+    allowed = set(allowed) | {abs(x - y) for i, x in enumerate(quoted) for y in quoted[i + 1:]}
 
     def fix(m):
         try:
@@ -78,9 +89,15 @@ class SessionStore:
 
 
 def _load_dotenv(filename: str | None = None):
-    """Load key=value pairs from the main env file (`envExample` by default, or `SOUQ_ENV_FILE` such as `.env`)."""
+    """Load key=value pairs from env files. Real environment variables win, then a local `.env` (gitignored, holds
+    secrets such as GROQ_API_KEY), then the main env file (`envExample` by default, or `SOUQ_ENV_FILE`)."""
+    if filename is None and (DATA_DIR.parent / ".env").exists():
+        _read_env_file(DATA_DIR.parent / ".env")
     target = filename or os.environ.get("SOUQ_ENV_FILE", "envExample")
-    env_path = Path(target) if Path(target).is_absolute() else (DATA_DIR.parent / target)
+    _read_env_file(Path(target) if Path(target).is_absolute() else (DATA_DIR.parent / target))
+
+
+def _read_env_file(env_path: Path):
     if not env_path.exists():
         return
     for raw in env_path.read_text(encoding="utf-8").splitlines():
@@ -116,17 +133,47 @@ def _harvest_numbers(obj, allowed: set):
         for x in obj:
             _harvest_numbers(x, allowed)
     elif isinstance(obj, str):
-        for m in _PRICE_RE.finditer(obj):
+        for m in list(_PRICE_RE.finditer(obj)) + list(_PRICE_FIRST_RE.finditer(obj)):
             try:
-                allowed.add(float(m.group(1).replace(",", "")))
+                v = float(m.group(1).replace(",", ""))
             except ValueError:
-                pass
+                continue
+            allowed.add(v)
+            allowed.add(float(round(v)))
+
+
+_DROP_KEYS = {"thumbnail", "matched_chunks", "similarity", "tags", "reviews", "fetched_at", "fetch_ms", "cached",
+              "is_accessory", "markdown", "all_store_prices", "provider", "query", "pros_hint", "cons_hint"}
+
+
+def _compact(obj, depth=0):
+    """Shrink a tool output before sending it to the LLM (free tiers allow only a few thousand tokens a minute)."""
+    if isinstance(obj, dict):
+        return {k: _compact(v, depth + 1) for k, v in obj.items() if k not in _DROP_KEYS and v not in (None, "", [], {})}
+    if isinstance(obj, list):
+        return [_compact(x, depth + 1) for x in obj[:5]]
+    if isinstance(obj, str) and len(obj) > 220:
+        return obj[:220] + "…"
+    return obj
+
+
+def _cards_in_answer(cards: list, text: str) -> list:
+    """Only the catalog products the answer actually names: a catalog search the LLM ran and then moved past
+    (e.g. it looked for 'iPhone Duo', found only the iPhone 15, and answered from online stores) shows no cards."""
+    norm = normalize_text(text)
+
+    def named(c):
+        name = normalize_text(c["name"])
+        short = name.split(" ", 1)[-1]  # "apple iphone 15" is often written "iphone 15"
+        return name in norm or short in norm or (c.get("id") and c["id"].lower() in norm)
+
+    return [c for c in cards if named(c)]
 
 
 class ToolCallingLLM:
     """OpenAI/Groq-compatible LLM client with native function/tool calling (RAG + Online Search tools)."""
     def __init__(self, api_key: str, base_url: str = "https://api.groq.com/openai/v1",
-                 model: str = "qwen3.8-27b", timeout: float = 45.0, client=None):
+                 model: str = "qwen/qwen3.8-27b", timeout: float = 45.0, client=None):
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -141,7 +188,7 @@ class ToolCallingLLM:
             return None
         base_url = (os.environ.get("OPENAI_BASE_URL") or os.environ.get("GROQ_BASE_URL")
                     or "https://api.groq.com/openai/v1")
-        model = os.environ.get("SOUQ_LLM_MODEL", "qwen3.8-27b")
+        model = os.environ.get("SOUQ_LLM_MODEL", "qwen/qwen3.8-27b")
         return cls(api_key=key, base_url=base_url, model=model)
 
     def complete(self, messages: list[dict], tools: list[dict] | None = None, temperature: float = 0.2) -> dict:
@@ -152,10 +199,18 @@ class ToolCallingLLM:
             body["tool_choice"] = "auto"
         client = self._client or httpx.Client(timeout=self.timeout)
         try:
-            r = client.post(f"{self.base_url}/chat/completions",
-                            headers={"Authorization": f"Bearer {self.api_key}"}, json=body)
-            r.raise_for_status()
-            return r.json()["choices"][0]["message"]
+            for attempt in range(2):
+                r = client.post(f"{self.base_url}/chat/completions",
+                                headers={"Authorization": f"Bearer {self.api_key}"}, json=body)
+                if r.status_code == 429 and attempt == 0:
+                    # free-tier tokens-per-minute limit: wait once if the server says it's short, else give up
+                    m = re.search(r"try again in ([\d.]+)s", r.text)
+                    wait = float(m.group(1)) if m else float(r.headers.get("retry-after", 99))
+                    if wait <= 8:
+                        time.sleep(wait + 0.3)
+                        continue
+                r.raise_for_status()
+                return r.json()["choices"][0]["message"]
         finally:
             if self._client is None:
                 client.close()
@@ -170,7 +225,7 @@ class ToolCallingLLM:
 
 
 def openai_llm_from_env():
-    """Return a ToolCallingLLM configured from envExample/.env (default: qwen3.8-27b on Groq), or None."""
+    """Return a ToolCallingLLM configured from envExample/.env (default: qwen/qwen3.8-27b on Groq), or None."""
     return ToolCallingLLM.from_env()
 
 
@@ -307,6 +362,7 @@ class ShopperAgent:
         web_res = {"status": "idle", "provider": "duckduckgo-web", "results": []}
         tools_used = []
         intents = parsed["intents"]
+        engine = "rules"  # which part answered: "ai" (LLM tool-calling agent) or "rules" (deterministic pipeline)
 
         if "clear" in intents:
             st = {**new_state(), "history": st["history"]}
@@ -358,6 +414,10 @@ class ShopperAgent:
                     "I'm doing great, thanks for asking! I'm here to help you find the best product for your needs and budget in Egypt. "
                     "Tell me what you're looking for — like a phone, laptop, or headphones — along with your budget in EGP or any must-have features, and I'll compare top options for you."
                 )
+        elif self.tool_llm is not None and self._rules_first(st, parsed, message):
+            # a broad request ("i want a tv"): ask size / budget / brand first, the same way every time
+            reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used = self._deterministic_turn(
+                st, parsed, message, allowed, ar)
         elif self.tool_llm is not None:
             # ---- native LLM tool-calling loop with BOTH RAG tools and Online Search tools
             reply_llm = self._run_llm_tool_loop(st, parsed, message, allowed, ar)
@@ -366,6 +426,7 @@ class ShopperAgent:
                 reply_llm = None  # the model just echoed its last answer -> use the deterministic path instead
             if reply_llm is not None:
                 reply, cards, compare_md, live_res, web_res, tools_used = reply_llm
+                engine = "ai"
             else:
                 reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used = self._deterministic_turn(
                     st, parsed, message, allowed, ar)
@@ -388,8 +449,17 @@ class ShopperAgent:
         self.sessions.save(session_id, st)
         return {"reply": reply, "cards": cards, "comparison_markdown": compare_md, "cache_hit": hit,
                 "latency_ms": latency, "price_violations": violations, "live": live_res,
-                "web_results": web_res, "tools_used": tools_used,
+                "web_results": web_res, "tools_used": tools_used, "engine": engine,
                 "state": {k: st[k] for k in ("budget", "brand", "category", "must_haves", "shopping_list")}}
+
+    def _rules_first(self, st, parsed, message) -> bool:
+        """A broad online product ('a tv', 'عايز غساله') needs a question (size, budget, brand) before any search:
+        the rules ask it the same way every time, without spending AI tokens or credits on a search."""
+        if self._find_product_mention(message) or self._refines_online(st, parsed):
+            return False
+        if parsed["categories"] or not self._has_unknown_product_term(parsed["norm"]):
+            return False
+        return bool(self._is_shopping_request(parsed) and self._broad_question(parsed, self._search_query(parsed), False))
 
     # -------- LLM tool-calling loop (RAG + online search tools)
     def _run_llm_tool_loop(self, st, parsed, message, allowed, ar, max_rounds=5):
@@ -409,16 +479,30 @@ class ShopperAgent:
             "2) Live Online Search tools: search_online_stores, live_prices_for, search_web_online.\n"
             "Always combine RAG tools (for structured value scoring & comparison) with online search tools "
             "(for live Egyptian store prices or items not in the local dataset) when helpful.\n"
-            "STRICT RULE: ONLY quote EGP prices returned by tool outputs. Never invent a price; if missing say 'unavailable'.\n"
+            "STRICT RULES: Before recommending or naming ANY product you MUST call a tool (search_catalog for phones, "
+            "laptops and headphones; search_online_stores or search_web_online for anything else or for models not in "
+            "the catalog). Only mention products, specs and catalog IDs that appear in tool outputs - never from memory. "
+            "ONLY quote EGP prices returned by tool outputs, always written as '<number> EGP'. Never invent a price; "
+            "if missing say 'unavailable'. Results whose store says '(price guide)' come from price-comparison or news "
+            "sites: call them estimates, never a store's price, and prefer real store results (Jumia, Noon, Amazon.eg, "
+            "B.TECH, 2B). Never attribute a price to a store unless that store's own result shows it. Results with "
+            "price_source 'store page' were read from the store's own product page just now: the most reliable prices.\n"
             "Answer ONLY the user's LATEST message. Do not repeat a previous answer. If the latest message is unrelated to "
             "earlier ones, ignore the session memory. If neither the catalog nor online search answers it, say plainly "
             "that you don't know instead of reusing an earlier reply.\n"
             f"Shopper session memory: budget={st['budget']}, brand={st['brand']}, category={st['category']}, must_haves={st['must_haves']}.\n"
+            + (f"The last online product search was '{st['online_query']}'"
+               + (f" with budget {fmt_price(st['online_budget'])}" if st.get("online_budget") else "")
+               + (f", cheapest result {fmt_price(st['online_low'])}" if st.get("online_low") else "")
+               + ". If the latest message only adds a size, brand or budget, or asks for something cheaper, call "
+                 "search_online_stores again for that product with those details added (e.g. 'tv 55 inch' + "
+                 "'samsung' -> 'samsung tv 55 inch'); for 'cheaper' set max_price below the cheapest result.\n"
+               if st.get("online_query") and not parsed["categories"] else "")
             + ("Respond in Egyptian Arabic." if ar else "Respond concisely in English.")
         )
         msgs = [{"role": "system", "content": sys_prompt}]
-        for h in st["history"][-6:]:
-            msgs.append({"role": h["role"], "content": h["content"]})
+        for h in st["history"][-4:]:
+            msgs.append({"role": h["role"], "content": h["content"][:600]})
         msgs.append({"role": "user", "content": message})
 
         schemas = self.tools.tool_schemas()
@@ -434,7 +518,10 @@ class ShopperAgent:
                     text = re.sub(r"<think>.*?</think>", "", msg.get("content") or "", flags=re.S).strip()
                     if not text:
                         return None
-                    return text, cards, compare_md, live_res, web_res, tools_used
+                    if not tools_used and (parsed["categories"] or parsed["budget"] or parsed["brand"]
+                                           or self._has_unknown_product_term(parsed["norm"])):
+                        return None  # a shopping answer that no tool backs up -> let the rules answer instead
+                    return text, _cards_in_answer(cards, text), compare_md, live_res, web_res, tools_used
                 msgs.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": tcalls})
                 for tc in tcalls:
                     fn = tc["function"]["name"]
@@ -456,15 +543,24 @@ class ShopperAgent:
                         compare_md = out["markdown"]
                     elif fn in ("search_online_stores", "live_prices_for") and isinstance(out, dict):
                         live_res = out
+                        if fn == "search_online_stores" and args.get("query") and not parsed["categories"]:
+                            from .nlu import parse_query
+                            q = parse_query(str(args["query"]))
+                            st["online_query"] = self._search_query(q)
+                            st["online_budget"] = args.get("max_price") or parsed["budget"] or st.get("online_budget")
+                            prices = [o["price_egp"] for o in out.get("results") or [] if o.get("price_egp")]
+                            if prices:
+                                st["online_low"] = min(prices)
                     elif fn == "search_web_online" and isinstance(out, dict):
                         web_res = out
                     msgs.append({"role": "tool", "tool_call_id": tc["id"], "name": fn,
-                                 "content": json.dumps(out, ensure_ascii=False)[:6000]})
+                                 "content": json.dumps(_compact(out), ensure_ascii=False)[:2500]})
             # final synthesis if max_rounds reached
             msg = self.tool_llm.complete(msgs)
             text = re.sub(r"<think>.*?</think>", "", msg.get("content") or "", flags=re.S).strip()
-            return (text, cards, compare_md, live_res, web_res, tools_used) if text else None
-        except Exception:
+            return (text, _cards_in_answer(cards, text), compare_md, live_res, web_res, tools_used) if text else None
+        except Exception as e:
+            self.last_llm_error = f"{type(e).__name__}: {e}"[:300]  # why the rules answered instead (for debugging)
             return None
 
     _FILLER_WORDS = {
@@ -473,7 +569,7 @@ class ShopperAgent:
         "is", "are", "can", "please", "pls", "only", "just", "with", "without", "in", "on", "at", "to", "of", "from",
         "under", "below", "max", "up", "budget", "within", "less", "than", "around", "about", "range", "approx",
         "approximately", "roughly", "price", "prices", "cost", "egp", "le", "k", "or", "and", "something", "anything",
-        "product", "products", "item", "items",
+        "product", "products", "item", "items", "cheaper", "bigger", "smaller", "larger", "one",
         "عايز", "محتاج", "انا", "بدور", "علي", "على", "في", "من", "الي", "اللي", "افضل", "احسن", "ارخص", "هات",
         "ابحث", "دور", "اشتري", "سعر", "اسعار", "حدود", "اقل", "ميزانيتي", "ميزانيه", "بحد", "اقصي", "تحت", "لحد",
         "حوالي", "رينج", "جنيه", "الف", "الاف", "لو", "سمحت", "ممكن", "يا", "عندك", "عندكم", "موجود", "ايه", "هل",
@@ -481,9 +577,225 @@ class ShopperAgent:
 
     def _has_unknown_product_term(self, norm: str) -> bool:
         """True when the user named a product/noun that isn't a budget cue, filler word, or supported category."""
-        cleaned = re.sub(r"\d+(?:[.,]\d+)?\s*(?:k|الف|الاف|ألف|آلاف|egp|le|l\.e\.|جنيه)?", " ", norm)
-        tokens = [t for t in re.findall(r"[a-z0-9\u0600-\u06ff]+", cleaned) if len(t) > 1 and t not in self._FILLER_WORDS]
-        return bool(tokens)
+        return bool(self._product_terms(norm))
+
+    def _product_terms(self, norm: str) -> list[str]:
+        """The words left after removing budget numbers and filler: what the shopper is actually asking for."""
+        cleaned = re.sub(r"(?<![a-z])\d+(?:[.,]\d+)?\s*(?:k|\u0627\u0644\u0641|\u0627\u0644\u0627\u0641|\u0623\u0644\u0641|\u0622\u0644\u0627\u0641|egp|le|l\.e\.|\u062c\u0646\u064a\u0647)?(?![a-z0-9])", " ", norm)
+        return [t for t in re.findall(r"[a-z0-9\u0600-\u06ff]+", cleaned) if len(t) > 1 and t not in self._FILLER_WORDS]
+
+    _SHOPPING_CUES = re.compile(
+        r"\b(price|prices|cost|costs|how much|buy|sell|selling|shop|store|deal|deals|offer|offers|discount|cheap|cheapest|"
+        r"best|want|need|looking for|recommend|under|below|budget)\b"
+        r"|(\u0633\u0639\u0631|\u0627\u0633\u0639\u0627\u0631|\u0628\u0643\u0627\u0645|\u0643\u0627\u0645 \u0633\u0639\u0631|\u0627\u0634\u062a\u0631\u064a|\u0639\u0627\u064a\u0632|\u0639\u0627\u064a\u0632\u0647|\u0645\u062d\u062a\u0627\u062c|\u0645\u062d\u062a\u0627\u062c\u0647|\u0627\u0631\u062e\u0635|\u0627\u062d\u0633\u0646|\u0627\u0641\u0636\u0644|\u0639\u0631\u0648\u0636|\u0639\u0631\u0636|\u062e\u0635\u0645|\u0645\u064a\u0632\u0627\u0646\u064a\u062a\u064a|\u062d\u062f\u0648\u062f|\u062a\u062d\u062a)")
+
+    _SPEC_TOKEN = re.compile(r"^\d+(gb|tb|mah|hz|mp|wh|w|g|inch|in|k|m)$")
+    _UNITS = {"gb", "tb", "mah", "hz", "mp", "wh", "inch", "k", "egp", "le", "الف", "جنيه"}
+
+    def _catalog_tokens(self):
+        if not hasattr(self, "_cat_tokens"):
+            from .nlu import BRAND_ALIASES, normalize_text
+            names = " ".join(normalize_text(p["name"]) for p in self.catalog.items)
+            self._cat_tokens = set(re.findall(r"[a-z0-9]+", names)) | set(BRAND_ALIASES)
+        return self._cat_tokens
+
+    def _names_unknown_model(self, parsed) -> bool:
+        """True when the message names a model ('iphone 18', 'galaxy s25', 'ps5') that no catalog product has."""
+        toks = re.findall(r"[a-z0-9]+", parsed["norm"])
+        known = self._catalog_tokens()
+        budget = parsed["budget"]
+        models = []
+        for i, t in enumerate(toks):
+            prev, nxt = (toks[i - 1] if i else ""), (toks[i + 1] if i + 1 < len(toks) else "")
+            if re.fullmatch(r"[a-z]+\d+[a-z]*|\d+[a-z]+", t) and not self._SPEC_TOKEN.match(t):
+                models.append(t)  # s25, ps5, m4, 14t
+            elif (re.fullmatch(r"\d{1,4}", t) and nxt not in self._UNITS and prev in known and prev.isalpha()
+                  and not (budget and float(t) in (budget, budget / 1000))):
+                models.append(t)  # "iphone 18" -> 18, "rtx 4050" -> 4050
+        if any(m not in known for m in models):
+            return True
+        # model words after a brand / product line: "iphone fold", "galaxy z flip", "dell xps", "gaming mouse"
+        from .nlu import BRAND_ALIASES, CATEGORY_WORDS, MUST_HAVE_WORDS
+        stop = set(self._FILLER_WORDS) | {w for ws in CATEGORY_WORDS.values() for w in ws} \
+            | {w for ws in MUST_HAVE_WORDS.values() for w in ws}
+        anchors = ({t for t in known if t.isalpha() and len(t) >= 3} - stop) | set(BRAND_ALIASES)
+        if not hasattr(self, "_name_token_sets"):
+            from .nlu import normalize_text
+            self._name_token_sets = [set(re.findall(r"[a-z0-9]+", normalize_text(p["name"]))) for p in self.catalog.items]
+        for i, t in enumerate(toks):
+            if t not in anchors:
+                continue
+            phrase = []
+            for nxt in toks[i + 1:]:
+                if nxt in stop or nxt in self._UNITS or not nxt.isalpha():
+                    break
+                if len(nxt) >= 2:
+                    phrase.append(nxt)
+            # unknown if no single catalog product carries all of these words ("iphone air" vs "MacBook Air")
+            if phrase and not any(set(phrase) | {t} <= names for names in self._name_token_sets):
+                return True
+        return False
+
+    def _search_query(self, parsed) -> str:
+        """Search words for an online lookup: product words and model numbers, without filler or the budget."""
+        b = parsed["budget"]
+        out, after_budget = [], False
+        for t in re.findall(r"[a-z0-9؀-ۿ]+", parsed["norm"]):
+            m = re.fullmatch(r"(\d+(?:\.\d+)?)(k)?", t)
+            if m and b and float(m.group(1)) * (1000 if m.group(2) else 1) in (b, b / 1000):
+                after_budget = True
+                continue
+            if after_budget and t in self._UNITS:
+                continue
+            after_budget = False
+            if t in self._FILLER_WORDS or t in ("a", "i", "k", "و") or not t:
+                continue
+            out.append(t)
+        return " ".join(out) or parsed["norm"]
+
+    def _is_shopping_request(self, parsed) -> bool:
+        """'sunglasses under 10k', 'ps5 price', 'smart watch' -> shopping; 'what is jumia's return policy?' -> not."""
+        norm = parsed["norm"]
+        if parsed["budget"] or self._SHOPPING_CUES.search(norm):
+            return True
+        if any(re.search(pattern, norm) for pattern, _, _ in self._BROAD_ITEMS):
+            return True  # "lg washing machine 8 kg": a kind of product, not a question
+        return not parsed.get("is_question") and len(self._product_terms(norm)) <= 3
+
+    # products outside the catalog that are too broad to search well on their own -> what to ask first
+    _BROAD_ITEMS = [
+        (r"\b(tv|tvs|television|smart tv|screen)\b|شاشه|شاشة|تلفزيون|تليفزيون",
+         "What screen size (43, 50, 55 or 65 inch), your budget in EGP, and any brand you prefer (Samsung, LG, Sony, TCL, Toshiba)?",
+         "مقاس الشاشة كام (43 أو 50 أو 55 أو 65 بوصة)، وميزانيتك كام بالجنيه، وتحب ماركة معينة (سامسونج، إل جي، سوني، TCL، توشيبا)؟"),
+        (r"\b(washing machine|washer)\b|غساله|غسالة",
+         "What capacity (7, 8, 10 kg…), front or top loading, and your budget in EGP?",
+         "سعة كام كيلو (7، 8، 10…)، فتحة أمامية ولا علوية، وميزانيتك كام بالجنيه؟"),
+        (r"\b(fridge|refrigerator)\b|ثلاجه|ثلاجة|تلاجه|تلاجة",
+         "What size (in feet or liters), and your budget in EGP? Any brand you prefer?",
+         "حجم كام (بالقدم أو باللتر)، وميزانيتك كام بالجنيه؟ تحب ماركة معينة؟"),
+        (r"\b(ac|air conditioner|air conditioning)\b|تكييف|مكيف",
+         "What horsepower (1.5, 2.25, 3 HP), cooling only or hot/cold, and your budget in EGP?",
+         "قدرة كام حصان (1.5 أو 2.25 أو 3)، بارد بس ولا بارد/ساخن، وميزانيتك كام بالجنيه؟"),
+        (r"\b(air ?fryer|airfryer)\b|قلايه|قلاية",
+         "What size (in liters) and your budget in EGP? Any brand you prefer (Philips, Tefal, Black+Decker…)?",
+         "حجم كام لتر، وميزانيتك كام بالجنيه؟ تحب ماركة معينة (فيليبس، تيفال، بلاك آند ديكر…)؟"),
+    ]
+    _VAGUE_WORDS = {"new", "good", "nice", "cheap", "best", "smart", "one", "some", "something", "jadid", "جديد", "جديده",
+                    "كويس", "كويسه", "حلو", "حلوه", "رخيص", "رخيصه", "سمارت"}
+
+    def _broad_question(self, parsed, query, ar):
+        """'i want a tv' (no size, brand, model or budget) -> the question to ask before searching, else None."""
+        if parsed["budget"] or parsed["brand"] or re.search(r"\d", query):
+            return None
+        for pattern, en, arq in self._BROAD_ITEMS:
+            if re.search(pattern, query):
+                rest = re.sub(pattern, " ", query)
+                if all(t in self._VAGUE_WORDS for t in rest.split()):
+                    return arq if ar else en
+        return None
+
+    _REFINE_WORDS = {"inch", "inches", "in", "kg", "kilo", "liter", "liters", "litre", "l", "hp", "horse", "feet", "ft",
+                     "cheaper", "cheapest", "bigger", "smaller", "larger", "big", "small", "smart", "4k", "8k", "uhd",
+                     "oled", "qled", "led", "front", "top", "loading", "load", "inverter", "cold", "hot", "only", "and",
+                     "or", "with", "size", "brand", "budget", "max", "maximum", "around", "about", "range",
+                     "بوصه", "بوصة", "انش", "كيلو", "لتر", "حصان", "قدم", "ارخص", "اكبر", "اصغر", "مقاس", "ماركه", "ماركة",
+                     "فتحه", "فتحة", "اماميه", "امامية", "علويه", "علوية", "بارد", "ساخن", "انفرتر"}
+
+    def _refines_online(self, st, parsed) -> bool:
+        """After an online-only product ('a tv'): does this message just add size / brand / budget / 'cheaper'?"""
+        if not st.get("online_query") or parsed["categories"]:
+            return False
+        from .nlu import BRAND_ALIASES
+        terms = [t for t in self._product_terms(parsed["norm"])
+                 if t not in self._REFINE_WORDS and t not in BRAND_ALIASES and not re.fullmatch(r"\d+[a-z]*", t)
+                 and t not in self._VAGUE_WORDS]
+        adds = (parsed["budget"] or parsed["brand"] or re.search(r"\d", parsed["norm"])
+                or any(t in self._REFINE_WORDS for t in re.findall(r"[a-z0-9؀-ۿ]+", parsed["norm"])))
+        return bool(adds) and not terms
+
+    def _online_followup(self, st, parsed, message, allowed, ar):
+        """Combine the remembered online product with this message's size / brand / budget and search again."""
+        from .nlu import parse_query
+        merged = parse_query(f"{st['online_query']} {message}")
+        if not merged["budget"] and st.get("online_budget"):
+            merged["budget"] = st["online_budget"]  # keep the budget from before unless a new one is given
+        if re.search(r"\bcheaper\b|\bcheapest\b|ارخص", parsed["norm"]) and not parsed["budget"] and st.get("online_low"):
+            merged["budget"] = round(st["online_low"] * 0.9, -2)  # cheaper than the cheapest shown so far
+        return self._online_product_search(st, merged, allowed, ar)
+
+    def _online_product_search(self, st, parsed, allowed, ar):
+        """A product outside the catalog: search Egyptian online stores, then the web, for it."""
+        lang = "ar" if ar else "en"
+        query = self._search_query(parsed)
+        budget = parsed["budget"]
+        st["online_query"] = query  # follow-ups ("55 inch", "samsung", "under 20000", "cheaper") build on it
+        st["online_budget"] = budget
+        ask = self._broad_question(parsed, query, ar)
+        if ask:
+            lead = (f"Happy to find a **{query}** for you in Egyptian stores. " if not ar
+                    else f"تمام، هدورلك على **{query}** في المتاجر المصرية. ")
+            return lead + ask, {"status": "idle", "provider": self.tools.live.provider.name, "results": []}, \
+                {"status": "idle", "provider": "web", "results": []}, []
+        lo = hi = None
+        if budget:
+            allowed.add(float(budget))
+            lo, hi = (round(budget * 0.65, -2), round(budget * 1.15, -2)) if parsed.get("is_range_budget") else (None, budget)
+        tools_used = ["search_online_stores"]
+        live_res = self.tools.search_online_stores(query, max_price=hi, min_price=lo, lang=lang)
+        _harvest_numbers(live_res, allowed)
+        web_res = {"status": "idle", "provider": "duckduckgo-web", "results": []}
+        within = f" within {fmt_price(budget)}" if budget else ""
+        if live_res.get("status") == "ok" and live_res.get("results"):
+            st["online_low"] = min(o["price_egp"] for o in live_res["results"][:5])
+            head = (f"That isn't in my catalog, so I searched Egyptian online stores for **{query}**{within}:" if not ar
+                    else f"\u062f\u0647 \u0645\u0634 \u0645\u0648\u062c\u0648\u062f \u0641\u064a \u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c\u060c \u0641\u062f\u0648\u0631\u062a\u0644\u0643 \u0639\u0644\u0649 **{query}** \u0641\u064a \u0627\u0644\u0645\u062a\u0627\u062c\u0631 \u0623\u0648\u0646\u0644\u0627\u064a\u0646:")
+            lines = [head] + [f"- **{o['title']}** - {o['price_text']} ({o['store']})"
+                              + (" ✓ checked on the store's page" if o.get("price_source") == "store page" else "")
+                              + (f" [link]({o['url']})" if o.get("url") else "")
+                              for o in live_res["results"][:5]]
+            lines.append("_Live online prices; check the store page before buying._" if not ar else "_\u0623\u0633\u0639\u0627\u0631 \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u0645\u0628\u0627\u0634\u0631\u0629\u060c \u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u062a\u062c\u0631 \u0642\u0628\u0644 \u0627\u0644\u0634\u0631\u0627\u0621._")
+            return "\n".join(lines), live_res, web_res, tools_used
+        if hi and live_res.get("status") == "ok":
+            # found offers, just none within the budget: say so and show the closest ones (same cached search)
+            above = self.tools.search_online_stores(query, min_price=lo, lang=lang)
+            offers = sorted((o for o in above.get("results") or [] if o.get("source_type") != "price_guide"),
+                            key=lambda o: o["price_egp"])[:3]
+            if offers:
+                _harvest_numbers(above, allowed)
+                st["online_low"] = offers[0]["price_egp"]
+                head = (f"I couldn't find **{query}** within {fmt_price(budget)} in Egyptian online stores. The closest:"
+                        if not ar else f"\u0645\u0644\u0642\u064a\u062a\u0634 **{query}** \u0641\u064a \u062d\u062f\u0648\u062f {fmt_price(budget)}. \u0623\u0642\u0631\u0628 \u062d\u0627\u062c\u0629:")
+                lines = [head] + [f"- **{o['title']}** - {o['price_text']} ({o['store']})"
+                                  + (" \u2713 checked on the store's page" if o.get("price_source") == "store page" else "")
+                                  + (f" [link]({o['url']})" if o.get("url") else "") for o in offers]
+                lines.append("Want me to look at a different brand or size?" if not ar
+                             else "\u062a\u062d\u0628 \u0623\u062f\u0648\u0631 \u0639\u0644\u0649 \u0645\u0627\u0631\u0643\u0629 \u0623\u0648 \u0645\u0642\u0627\u0633 \u062a\u0627\u0646\u064a\u061f")
+                return "\n".join(lines), above, web_res, tools_used
+        if self.tools.web.enabled:
+            # store-targeted first (finds Jumia/Noon/Amazon.eg pages), then a broader query. Google (Serper) gives
+            # real links only for plain searches, so no OR / brackets there.
+            from .live import web_engine
+            first = (f"{query} price in egypt jumia noon amazon" if web_engine() == "serper"
+                     else f"{query} price Egypt (jumia OR noon OR amazon.eg OR btech OR 2b)")
+            for q in (first, f"{query} Egypt"):
+                web_res = self.tools.search_web_online(q, max_results=5)
+                if web_res.get("status") == "ok" and web_res.get("results"):
+                    break
+            tools_used.append("search_web_online")
+            _harvest_numbers(web_res, allowed)
+            if web_res.get("status") == "ok" and web_res.get("results"):
+                head = (f"That isn't in my catalog, so here is what I found online for **{query}**:" if not ar
+                        else f"\u062f\u0647 \u0645\u0634 \u0645\u0648\u062c\u0648\u062f \u0641\u064a \u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c\u060c \u0648\u062f\u064a \u0646\u062a\u0627\u064a\u062c \u0627\u0644\u0628\u062d\u062b \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u0639\u0646 **{query}**:")
+                lines = [head] + [f"- **{r['title']}** ({r['store']}): {r['snippet'][:160]}" + (f" [link]({r['url']})" if r.get("url") else "")
+                                  for r in web_res["results"][:5]]
+                lines.append("_Web results are unverified; prices from them are only shown if they appear in the source text._"
+                             if not ar else "_\u0646\u062a\u0627\u064a\u062c \u0627\u0644\u0648\u064a\u0628 \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629._")
+                return "\n".join(lines), live_res, web_res, tools_used
+        st.pop("online_query", None)  # nothing found: don't build the next message on it
+        return ((f"I couldn't find **{query}** in my catalog or online right now. I can help you compare "
+                 "**phones, laptops, and headphones** in Egypt." if not ar else
+                 f"\u0645\u0634 \u0644\u0627\u0642\u064a **{query}** \u0641\u064a \u0627\u0644\u0643\u062a\u0627\u0644\u0648\u062c \u0648\u0644\u0627 \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u062f\u0644\u0648\u0642\u062a\u064a. \u0623\u0642\u062f\u0631 \u0623\u0633\u0627\u0639\u062f\u0643 \u062a\u0642\u0627\u0631\u0646 \u0628\u064a\u0646 **\u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644\u0627\u062a \u0648\u0627\u0644\u0644\u0627\u0628\u062a\u0648\u0628\u0627\u062a \u0648\u0627\u0644\u0633\u0645\u0627\u0639\u0627\u062a**."),
+                live_res, web_res, tools_used)
 
     # -------- deterministic RAG + online pipeline (fallback & fast offline mode)
     def _deterministic_turn(self, st, parsed, message, allowed, ar):
@@ -502,6 +814,16 @@ class ShopperAgent:
         if prod and not parsed["budget"] and len(parsed["categories"]) <= 1:
             reply, cards, live_res, tools_used = self._product_answer(prod, st, allowed, ar)
             return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
+        # ---- adds size / brand / budget to the online-only product asked about before ("a tv" -> "55 inch, samsung")
+        if not prod and self._refines_online(st, parsed):
+            reply, live_res, web_res, tools_used = self._online_followup(st, parsed, message, allowed, ar)
+            return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
+        if parsed["categories"]:
+            st.pop("online_query", None)  # back to the catalog (phones, laptops, headphones)
+        # ---- a specific model the catalog doesn't carry ("iphone 18", "galaxy s25") -> look it up online
+        if not prod and self._names_unknown_model(parsed):
+            reply, live_res, web_res, tools_used = self._online_product_search(st, parsed, allowed, ar)
+            return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
 
         # ---- no NEW shopping signal in THIS message -> don't silently re-run the previous search
         budget_new = bool(parsed["budget"]) and parsed["budget"] != st.get("budget")
@@ -516,13 +838,13 @@ class ShopperAgent:
         if shown and points_at_picks and not (cat_new or budget_new or brand_new):
             reply, cards, compare_md, tools_used = self._followup_answer(st, parsed, message, allowed, ar)
             return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
-        if (not cat_new and not brand_new and not must_new and not points_at_picks
+        if (not cat_new and not brand_new and not must_new and not (shown and points_at_picks)
                 and self._has_unknown_product_term(parsed["norm"])):
-            reply = (
-                "معندناش المنتج ده في الكتالوج حالياً. أقدر أساعدك حالياً تلاقي وتقارن بين **الموبايلات واللابتوبات والسماعات** في مصر."
-                if ar else
-                "We don't have that product in our catalog right now. I can currently help you find and compare **phones, laptops, and headphones** in Egypt."
-            )
+            # not something the catalog covers -> look it up online instead of refusing
+            if self._is_shopping_request(parsed):
+                reply, live_res, web_res, tools_used = self._online_product_search(st, parsed, allowed, ar)
+            else:
+                reply, web_res, tools_used = self._unknown_question(st, message, allowed, ar)
             return reply, cards, compare_md, hit, key, compared, live_res, web_res, tools_used
         if not (cat_new or budget_new or brand_new or must_new):
             reply, web_res, tools_used = self._unknown_question(st, message, allowed, ar)
@@ -849,7 +1171,7 @@ class ShopperAgent:
             tools_used.append("search_web_online")
             _harvest_numbers(web_res, allowed)
             if web_res["status"] == "ok" and web_res["results"]:
-                head = "Online web results (DuckDuckGo Egypt):" if not ar else "نتائج البحث أونلاين:"
+                head = "Online web results:" if not ar else "نتائج البحث أونلاين:"
                 lines = [head] + [f"- **{r['title']}** ({r['store']}) — {r['snippet'][:140]}" for r in web_res["results"][:5]]
                 return "\n".join(lines), live_res, web_res, tools_used
         if live_res["status"] != "ok":
