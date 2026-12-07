@@ -353,6 +353,27 @@ html, body, [data-testid="stAppViewContainer"] {
     box-shadow: 0 0 16px rgba(0, 240, 255, 0.22) !important;
 }
 
+/* Chat bar pinned to the bottom of the window */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background: linear-gradient(180deg, rgba(5, 11, 30, 0) 0%, #050b1e 38%) !important;
+}
+
+[data-testid="stBottomBlockContainer"] {
+    padding-top: 1.1rem !important;
+    padding-bottom: 1.25rem !important;
+}
+
+[data-testid="stChatInput"] {
+    border-radius: 16px !important;
+    box-shadow: 0 10px 34px rgba(2, 6, 23, 0.6), 0 0 0 1px rgba(0, 240, 255, 0.12);
+}
+
+[data-testid="stChatInput"] button {
+    color: var(--cyan) !important;
+}
+
 [data-testid="stExpander"] {
     background: rgba(8, 19, 50, 0.65);
     border: 1px solid rgba(59, 130, 246, 0.22);
@@ -421,7 +442,7 @@ def local_agent(live_mode: str = "auto", serpapi_key: str = "", code_version: fl
               souqsmart.cache, souqsmart.tools, souqsmart.agent):
         importlib.reload(m)  # pick up edited code without restarting Streamlit
     from souqsmart.agent import ShopperAgent
-    from souqsmart.live import DuckDuckGoProvider, FixtureProvider, LiveSearch, SerpApiProvider
+    from souqsmart.live import CombinedProvider, DuckDuckGoProvider, FixtureProvider, LiveSearch, SerpApiProvider
     if live_mode == "fixture":
         live = LiveSearch(provider=FixtureProvider())
     elif live_mode == "ddg":
@@ -429,10 +450,11 @@ def local_agent(live_mode: str = "auto", serpapi_key: str = "", code_version: fl
     elif live_mode == "off":
         live = LiveSearch(provider=SerpApiProvider(api_key=""))
     elif live_mode == "serpapi" or serpapi_key:
-        live = LiveSearch(provider=SerpApiProvider(api_key=serpapi_key or os.environ.get("SERPAPI_KEY")))
+        # SerpApi for Noon/Amazon.eg coverage, prices checked on Jumia/2B/B.TECH pages
+        live = LiveSearch(provider=CombinedProvider(serp=SerpApiProvider(api_key=serpapi_key or os.environ.get("SERPAPI_KEY"))))
     else:
         serp = SerpApiProvider()
-        live = LiveSearch(provider=serp if serp.enabled else DuckDuckGoProvider())
+        live = LiveSearch(provider=CombinedProvider(serp=serp) if serp.enabled else DuckDuckGoProvider())
     return ShopperAgent(live=live)
 
 
@@ -534,7 +556,7 @@ with st.sidebar.expander("Search sources", expanded=True):
         "Where should I look for prices?",
         [
             "Automatic (best available)",
-            "DuckDuckGo web search (free)",
+            "Web search (Serper / DuckDuckGo)",
             "Google Shopping Egypt (SerpApi)",
             "Sample catalog demo (offline)",
             "Local catalog only",
@@ -544,7 +566,7 @@ with st.sidebar.expander("Search sources", expanded=True):
     if mode_choice.startswith("Automatic"):
         st.session_state["live_mode"] = "auto"
         st.session_state["serpapi_key"] = ""
-    elif mode_choice.startswith("DuckDuckGo"):
+    elif mode_choice.startswith("Web search"):
         st.session_state["live_mode"] = "ddg"
         st.session_state["serpapi_key"] = ""
     elif mode_choice.startswith("Google Shopping"):
@@ -561,6 +583,9 @@ if st.session_state.get("shopper") != shopper:
     st.session_state["shopper"] = shopper
     st.session_state["msgs"] = [{"role": m["role"], "content": m["content"], "cards": []} for m in history(shopper).get("history", [])]
     st.session_state["state"] = history(shopper) if not API else {}
+
+# Called on the page itself (not inside a tab) so Streamlit pins it to the bottom of the window like a chat app.
+typed_prompt = st.chat_input("Ask me anything about phones, laptops, or headphones...")
 
 tab_chat, tab_dash = st.tabs(["Assistant", "Dashboard"])
 
@@ -620,7 +645,6 @@ with tab_chat:
             if m.get("cards"):
                 render_cards(m["cards"])
 
-    typed_prompt = st.chat_input("Ask me anything about phones, laptops, or headphones...")
     prompt = typed_prompt or st.session_state.pop("pending_prompt", None)
 
     if prompt:
@@ -639,10 +663,11 @@ with tab_chat:
                 with st.expander(f"Live offers from Egyptian stores ({provider_label})", expanded=True):
                     for o in live_info["results"][:4]:
                         link = f" — [View store]({o['url']})" if o.get("url") else ""
-                        st.markdown(f"- **{o['title']}** · **{o['price_text']}** at `{o['store']}`{link}")
+                        checked = " ✓ checked on the store's page" if o.get("price_source") == "store page" else ""
+                        st.markdown(f"- **{o['title']}** · **{o['price_text']}** at `{o['store']}`{checked}{link}")
             web_info = res.get("web_results") or {}
             if web_info.get("results"):
-                with st.expander("More results from the web (DuckDuckGo Egypt)", expanded=False):
+                with st.expander("More results from the web", expanded=False):
                     for w in web_info["results"][:4]:
                         link = f" — [Open link]({w['url']})" if w.get("url") else ""
                         st.markdown(f"- **{w['title']}** (`{w['store']}`){link}  \n  {w['snippet']}")
@@ -651,7 +676,8 @@ with tab_chat:
                     st.markdown(res["comparison_markdown"])
             hit = {True: "instant cache", False: "live lookup"}.get(res["cache_hit"], "direct")
             used = (", ".join(dict.fromkeys(res.get("tools_used") or []))) or "none"
-            st.caption(f"Answered in {res['latency_ms']:.1f} ms · {hit} · sources: {used}")
+            engine = {"ai": "AI agent", "rules": "rules (no AI)"}.get(res.get("engine"), "rules (no AI)")
+            st.caption(f"Answered by {engine} in {res['latency_ms']:.1f} ms · {hit} · sources: {used}")
         st.session_state["msgs"].append({"role": "assistant", "content": res["reply"], "cards": res["cards"]})
 
 with tab_dash:
